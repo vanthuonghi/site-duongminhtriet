@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chuyển Dịch Tư Duy Làm Chủ | Từ Quản Lý Đến Nhà Lãnh Đạo Kỷ Nguyên Mới</title>
-<meta name="description" content="Chương trình 03 buổi trực tuyến miễn phí cho chủ doanh nghiệp và nhà khởi nghiệp: gỡ điểm nghẽn dòng tiền, nhân sự và quy mô bằng tư duy làm chủ.">
+<meta name="description" content="Chương trình 03 buổi trực tuyến miễn phí cho chủ doanh nghiệp và nhà khởi nghiệp: gỡ điểm nghẽn dòng tiền, nhân sự, quy mô bằng tư duy làm chủ.">
 <link rel="canonical" href="https://duongminhtriet.com/lp/">
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
@@ -17,7 +17,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lp.css">
-<!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DF1RMQH9NE"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -25,20 +24,16 @@
   gtag('js', new Date());
   gtag('config', 'G-DF1RMQH9NE', { anonymize_ip: true });
 </script>
-
 <style id="lp-fix">
-  /* 1. tháp 3 cấp: chữ trong SVG nhỏ lại, ẩn 3 nhãn phụ để không đè lên tiêu đề */
-  #thap-svg text { font-size: 10.2px !important; }
-  #thap-svg text[text-anchor="middle"] { display: none !important; }
-  /* 2. tiêu đề hero: chia dòng cân, tránh chữ rơi lẻ */
+  #thap-svg text, svg#thap-svg text { font-size: 10.2px !important; }
+  @media (min-width:1024px){ h1 { font-size: 42px !important; line-height:1.16 !important; } }
   h1 { text-wrap: balance; }
-  @media (min-width:1024px){ h1 { font-size: 42px !important; line-height: 1.16 !important; } }
-  /* 3. giữ CTA chính cao hơn đáy một chút trên laptop thấp */
-  @media (min-width: 1024px) and (max-height: 860px) { h1 { font-size: 44px !important; } }
 </style>
 </head>
-<body class="antialiased">
-<div class="visual-progress" id="visual-progress" aria-hidden="true"></div>
+<body>
+
+
+    <div class="visual-progress" id="visual-progress" aria-hidden="true"></div>
 
     <!-- ==================== THANH ĐIỀU HƯỚNG (STICKY NAVBAR) ==================== -->
     <header class="fixed top-0 inset-x-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
@@ -60,6 +55,7 @@
 
                 <!-- Menu Desktop -->
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#dien-gia" class="hover:text-gold-400 transition-colors">Diễn giả</a>
                     <a href="#thuc-trang" class="hover:text-gold-400 transition-colors">Thực trạng Doanh nghiệp</a>
                     <a href="#ba-tu-duy" class="hover:text-gold-400 transition-colors">3 Cấp độ Tư duy</a>
                     <a href="#tru-cot-leader" class="hover:text-gold-400 transition-colors">3 Trụ cột Leader</a>
@@ -103,7 +99,8 @@
                         </span>
                     </div>
 
-                    <h1 data-lp-h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.18] tracking-tight mb-6"><span class="block">Chuyển Dịch Tư Duy Làm Chủ:</span> 
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.18] tracking-tight mb-6">
+                        Chuyển Dịch Tư Duy Làm Chủ: 
                         <span class="block text-gradient-gold mt-1">Từ Quản Lý Đến Nhà Lãnh Đạo Kỷ Nguyên Mới</span>
                     </h1>
 
@@ -194,7 +191,7 @@
 
                         <!-- Biểu đồ SVG Trực Quan: 3 Cấp độ từ Nghệ Sĩ -> Quản Lý -> Leader -->
                         <div class="w-full">
-                            <svg id="thap-svg" viewBox="0 0 420 290" class="w-full h-auto drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg viewBox="0 0 420 290" class="w-full h-auto drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#FDE68A"/>
@@ -222,11 +219,9 @@
                                     <!-- Icon Vương miện -->
                                     <circle cx="38" cy="36" r="20" fill="url(#goldGrad)"/>
                                     <path d="M29 41L31 31L38 36L45 31L47 41H29Z" fill="#060B19"/>
-                                    <text x="72" y="31" fill="#FDE68A" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="14">CẤP 3: TƯ DUY LEADER THỰC THỤ</text>
-                                    <text x="72" y="51" fill="#E2E8F0" font-family="Be Vietnam Pro, sans-serif" font-weight="400" font-size="11.5">Trái tim yêu thương • Sứ mệnh rõ • Đội nhóm vô địch</text>
-                                    
-                                    
-                                </g>
+                                    <text x="72" y="31" fill="#FDE68A" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="12.5">CẤP 3: TƯ DUY LEADER THỰC THỤ</text>
+                                    <text x="72" y="51" fill="#E2E8F0" font-family="Be Vietnam Pro, sans-serif" font-weight="400" font-size="10.3">Trái tim yêu thương • Sứ mệnh rõ • Đội nhóm vô địch</text>
+                                    </g>
 
                                 <!-- Mũi tên chuyển dịch 2 -> 3 -->
                                 <path d="M210 112 L210 96 M204 102 L210 96 L216 102" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -236,11 +231,9 @@
                                     <rect x="0" y="0" width="360" height="68" rx="16" fill="url(#navyCard)" stroke="#475569" stroke-width="1.5"/>
                                     <circle cx="38" cy="34" r="18" fill="#334155"/>
                                     <rect x="30" y="26" width="16" height="16" rx="3" stroke="#94A3B8" stroke-width="2"/>
-                                    <text x="72" y="30" fill="#CBD5E1" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="13.5">CẤP 2: TƯ DUY QUẢN LÝ</text>
-                                    <text x="72" y="49" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="11">Giỏi quy trình nhưng bế tắc, không thể mở rộng</text>
-                                    
-                                    
-                                </g>
+                                    <text x="72" y="30" fill="#CBD5E1" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12.3">CẤP 2: TƯ DUY QUẢN LÝ</text>
+                                    <text x="72" y="49" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="10">Giỏi quy trình nhưng bế tắc, không thể mở rộng</text>
+                                    </g>
 
                                 <!-- Mũi tên chuyển dịch 1 -> 2 -->
                                 <path d="M210 204 L210 188 M204 194 L210 188 L216 194" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -250,11 +243,9 @@
                                     <rect x="0" y="0" width="360" height="68" rx="16" fill="#0F172A" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
                                     <circle cx="38" cy="34" r="18" fill="#1E293B"/>
                                     <circle cx="38" cy="34" r="7" stroke="#64748B" stroke-width="2"/>
-                                    <text x="72" y="30" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="13.5">CẤP 1: TƯ DUY NGHỆ SĨ</text>
-                                    <text x="72" y="49" fill="#64748B" font-family="Be Vietnam Pro, sans-serif" font-size="11">Làm theo cảm hứng, thích thì làm, chán thì nghỉ</text>
-                                    
-                                    
-                                </g>
+                                    <text x="72" y="30" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12.3">CẤP 1: TƯ DUY NGHỆ SĨ</text>
+                                    <text x="72" y="49" fill="#64748B" font-family="Be Vietnam Pro, sans-serif" font-size="10">Làm theo cảm hứng, thích thì làm, chán thì nghỉ</text>
+                                    </g>
                             </svg>
                         </div>
 
@@ -272,6 +263,109 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== DIỄN GIẢ: HỒ SƠ & HÌNH ẢNH THẬT ==================== -->
+    <section id="dien-gia" class="py-20 sm:py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/15 text-gold-700 font-bold text-xs uppercase tracking-widest mb-3">
+                    Người Dẫn Dắt Chương Trình
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy-900 leading-tight mb-4">
+                    Gặp Gỡ Diễn Giả <span class="text-gold-600">Dương Minh Triết</span>
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Hình ảnh và thông tin được tham khảo từ website chính thức duongminhtriet.com.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative max-w-md mx-auto">
+                        <div class="absolute -inset-3 rounded-[2rem] border border-gold-400/50 rotate-3"></div>
+                        <img
+                            src="https://duongminhtriet.com/wp-content/uploads/dmt-assets/chan-dung-ngoi.jpg"
+                            alt="Chân dung Thầy Dương Minh Triết"
+                            class="relative w-full aspect-[4/5] object-cover object-center rounded-[1.7rem] shadow-2xl"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin">
+                        <div class="absolute -bottom-5 left-5 right-5 bg-navy-950 text-white rounded-2xl p-4 shadow-xl border border-gold-500/40">
+                            <div class="text-gold-300 text-xs uppercase tracking-widest font-bold">Diễn giả chương trình</div>
+                            <div class="text-xl font-extrabold mt-1">ThS. Dương Minh Triết</div>
+                            <div class="text-slate-300 text-xs mt-1">Nhà đào tạo • Lãnh đạo • Phát triển con người</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 reveal">
+                    <div class="section-kicker text-gold-600 text-xs font-bold uppercase tracking-widest mb-3">Hồ sơ diễn giả</div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-4">
+                        Nhà đào tạo đồng hành cùng hành trình khai mở tư duy lãnh đạo
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed mb-5">
+                        Theo thông tin giới thiệu trên website chính thức, Thầy Dương Minh Triết là nhà đào tạo về lãnh đạo, khoa học tâm thức và phát triển cá nhân; hiện giữ vai trò Giám đốc Trung tâm Ứng dụng Khoa học Tâm lý – Giáo dục Việt Nam.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                        <div class="rounded-2xl bg-ivory border border-slate-200 p-5">
+                            <div class="text-3xl font-extrabold text-gold-600 stat-number">60.000+</div>
+                            <div class="text-sm font-semibold text-navy-900 mt-1">Học viên đồng hành</div>
+                            <div class="text-xs text-slate-500 mt-1">Từ năm 2017, theo website chính thức</div>
+                        </div>
+                        <div class="rounded-2xl bg-ivory border border-slate-200 p-5">
+                            <div class="text-3xl font-extrabold text-gold-600 stat-number">2.000+</div>
+                            <div class="text-sm font-semibold text-navy-900 mt-1">Doanh nghiệp được đồng hành</div>
+                            <div class="text-xs text-slate-500 mt-1">Theo số liệu công bố trên website</div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-navy-950 text-white p-5 sm:p-6 mb-6">
+                        <div class="text-gold-300 text-xs font-bold uppercase tracking-widest mb-2">Sứ mệnh được giới thiệu</div>
+                        <p class="text-lg sm:text-xl font-semibold leading-relaxed">
+                            “Đào tạo ra những nhà lãnh đạo khai sáng trí tuệ trù phú cho dân tộc Việt Nam.”
+                        </p>
+                    </div>
+
+                    <a href="https://duongminhtriet.com/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 text-gold-700 hover:text-navy-900 font-bold text-sm underline underline-offset-4">
+                        Xem hồ sơ và hoạt động trên website chính thức
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-16 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+                    <div>
+                        <span class="section-kicker text-gold-600 text-xs font-bold uppercase tracking-widest">Hình ảnh hoạt động thực tế</span>
+                        <h3 class="text-2xl font-extrabold text-navy-900 mt-2">Khoảnh khắc đào tạo & kết nối học viên</h3>
+                    </div>
+                    <a href="https://duongminhtriet.com/" target="_blank" rel="noopener noreferrer"
+                       class="text-sm text-gold-700 font-semibold hover:text-navy-900">Nguồn ảnh: duongminhtriet.com ↗</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <figure class="group overflow-hidden rounded-3xl bg-navy-950 shadow-card">
+                        <img src="https://duongminhtriet.com/wp-content/uploads/2026/10/su-kien-chuong-trinh-01-1024x683.jpg"
+                             alt="Thầy Dương Minh Triết tại sự kiện The Global Leadership Summit 2026"
+                             class="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-105"
+                             loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                        <figcaption class="p-4 text-sm text-white font-medium">Thầy Dương Minh Triết tại sự kiện The Global Leadership Summit 2026</figcaption>
+                    </figure>
+                    <figure class="group overflow-hidden rounded-3xl bg-navy-950 shadow-card">
+                        <img src="https://duongminhtriet.com/wp-content/uploads/2026/10/su-kien-chuong-trinh-03-1024x683.jpg"
+                             alt="Thầy Dương Minh Triết tương tác và dẫn dắt hội trường học viên"
+                             class="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-105"
+                             loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                        <figcaption class="p-4 text-sm text-white font-medium">Hình ảnh Thầy trực tiếp dẫn dắt và tương tác cùng học viên</figcaption>
+                    </figure>
+                </div>
+                <p class="text-xs text-slate-500 mt-4 text-center">
+                    Hình ảnh sử dụng từ website duongminhtriet.com; vui lòng giữ nguồn và kiểm tra quyền sử dụng trước khi xuất bản quảng cáo.
+                </p>
             </div>
         </div>
     </section>
@@ -1148,6 +1242,8 @@
     </footer>
 
     <!-- ==================== JAVASCRIPT TƯƠNG TÁC ==================== -->
+    
+
 <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Thanh tiến trình đọc trang
@@ -1288,34 +1384,27 @@
                     submitBtn.disabled = true;
                     submitBtn.innerHTML = '<span>ĐANG XÁC NHẬN VÉ MIỄN PHÍ...</span>';
 
-                    const payload = {
-                        ten: fullName.value.trim(),
-                        email: email.value.trim(),
-                        dien_thoai: phone.value.trim(),
-                        vai_tro: role.value,
-                        website: (document.querySelector('input[name="website"]') || {}).value || ''
-                    };
                     fetch('https://duongminhtriet.com/wp-json/mt/v1/lead', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
+                        body: JSON.stringify({
+                            ten: fullName.value.trim(), email: email.value.trim(),
+                            dien_thoai: phone.value.trim(), vai_tro: role.value,
+                            website: (document.querySelector('input[name=\"website\"]') || {}).value || ''
+                        })
                     }).then(r => r.json().catch(() => ({ ok: false }))).then(kq => {
-                        if (!kq.ok) { throw new Error(kq.loi || 'loi'); }
+                        if (!kq.ok) throw new Error(kq.loi || 'loi');
                         document.getElementById('confirmed-name').textContent = fullName.value.trim();
                         document.getElementById('confirmed-phone').textContent = phone.value.trim();
                         formContainer.classList.add('hidden');
                         successMessage.classList.remove('hidden');
                     }).catch(() => {
                         submitBtn.disabled = false;
-                        submitBtn.innerHTML = '<span>HOÀN TẤT ĐĂNG KÝ MIỄN PHÍ (TRỊ GIÁ 5.900.000Đ)</span>';
-                        let loi = document.getElementById('loi-gui');
-                        if (!loi) {
-                            loi = document.createElement('p');
-                            loi.id = 'loi-gui';
-                            loi.className = 'text-red-400 text-sm mt-2 text-center';
-                            form.appendChild(loi);
-                        }
-                        loi.textContent = 'Chưa gửi được. Anh/chị thử lại, hoặc gọi 0909 000 000.';
+                        submitBtn.innerHTML = '<span>HOÀN TẤT ĐĂNG KÝ MIỄN PHÍ</span>';
+                        let loi = document.getElementById('lp-loi');
+                        if (!loi) { loi = document.createElement('p'); loi.id = 'lp-loi';
+                            loi.className = 'text-red-400 text-sm mt-3 text-center'; form.appendChild(loi); }
+                        loi.textContent = 'Chưa gửi được. Anh/chị thử lại giúp em.';
                     });
                 });
             }
