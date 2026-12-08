@@ -1,0 +1,94 @@
+/* site.duongminhtriet.com — CSS dùng chung cho mọi trang chiến dịch.
+   Một tệp duy nhất, không framework, không build. Sửa ở đây là mọi trang đổi theo. */
+:root {
+  --navy: #0b1f3a;
+  --navy2: #132c4f;
+  --gold: #c9a227;
+  --gold-d: #8a6d2f;
+  --ink: #12203a;
+  --mut: #4a5568;
+  --bg: #fbfaf7;
+  --line: #e7e2d8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--navy); text-underline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 680px; margin: 0 auto; }
+
+/* thanh trên */
+header.site { background: #fff; border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+header.site b { font-size: 16px; color: var(--navy); }
+header.site a.home { text-decoration: none; }
+header.site a.cta { background: var(--navy); color: #f5f3ee; padding: 9px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+/* hero */
+.hero { background: var(--navy); color: #f5f3ee; padding: 72px 0 64px; }
+.hero .kicker { color: var(--gold); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; }
+.hero h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.12; font-weight: 800; margin: 16px 0 18px; max-width: 780px; letter-spacing: -.015em; }
+.hero p { color: #a9bad0; font-size: 18px; max-width: 640px; }
+.hero .facts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; border-top: 1px solid #24406b; padding-top: 20px; }
+.hero .facts div span { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8fa3bc; }
+.hero .facts div b { font-size: 20px; }
+
+section { padding: 56px 0; }
+section.white { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+h2 { font-size: clamp(22px, 3.4vw, 32px); line-height: 1.2; color: var(--navy); margin-bottom: 10px; letter-spacing: -.01em; }
+.lead { color: var(--mut); max-width: 640px; margin-bottom: 26px; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.card h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+.card p { font-size: 14.5px; color: var(--mut); }
+ul.checks { list-style: none; margin: 18px 0; }
+ul.checks li { padding-left: 26px; position: relative; margin: 10px 0; color: var(--mut); }
+ul.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-d); font-weight: 700; }
+
+/* nút */
+.btn { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 800; padding: 14px 28px; border-radius: 6px; text-decoration: none; }
+.btn:hover { background: #d9b53a; }
+.btn.dark { background: var(--navy); color: #f5f3ee; }
+.btn.dark:hover { background: var(--navy2); }
+
+/* form */
+.form { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 26px; max-width: 560px; }
+.form h2 { font-size: 22px; margin-bottom: 6px; }
+.form p.small { font-size: 14px; color: var(--mut); margin-bottom: 18px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #33415a; }
+.field input, .field select { width: 100%; padding: 12px 14px; border: 1px solid #d5cec2; border-radius: 6px; font-size: 15px; font-family: inherit; background: #fff; }
+.field input:focus, .field select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.form button { width: 100%; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 16px; padding: 14px; border: 0; border-radius: 7px; cursor: pointer; margin-top: 4px; }
+.form .note { font-size: 12px; color: var(--mut); margin-top: 12px; text-align: center; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+details summary { cursor: pointer; font-weight: 600; color: var(--navy); list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details p { margin-top: 8px; color: var(--mut); }
+
+/* danh sách trang chiến dịch */
+.list { border-top: 1px solid var(--line); }
+.list a { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.list a b { color: var(--navy); font-size: 17px; }
+.list a span { color: var(--mut); font-size: 13.5px; text-align: right; }
+.list a:hover b { color: var(--gold-d); }
+
+footer { background: var(--navy2); color: #c8d3e0; padding: 32px 0; font-size: 14px; }
+footer a { color: #c8d3e0; }
+footer .end { margin-top: 14px; font-size: 12.5px; color: #8fa3bc; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero { padding: 48px 0 44px; }
+  section { padding: 40px 0; }
+}
