@@ -28,6 +28,41 @@
   #thap-svg text, svg#thap-svg text { font-size: 10.2px !important; }
   @media (min-width:1024px){ h1 { font-size: 42px !important; line-height:1.16 !important; } }
   h1 { text-wrap: balance; }
+  #dien-gia { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  #thuc-trang { padding-top: clamp(2.25rem, 5vw, 4rem); }
+  #khoanh-khac { scroll-margin-top: 6rem; }
+  .session-schedule {
+    margin-bottom: 1rem;
+    padding: clamp(.625rem, 2vw, .875rem);
+    border: 1px solid rgb(255 255 255 / .12);
+    border-radius: .75rem;
+    background: rgb(255 255 255 / .04);
+    scroll-margin-top: 6rem;
+  }
+  .session-schedule__header {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: .375rem .75rem; margin-bottom: .625rem;
+  }
+  .session-schedule__title { color: #f2d391; font-size: .875rem; font-weight: 800; }
+  .session-schedule__hours {
+    background: rgb(212 175 55 / .13); color: #f5dfa2;
+    border-radius: 999px; padding: .125rem .5rem;
+    font-size: .75rem; font-weight: 700; white-space: nowrap;
+  }
+  .session-schedule__days {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem;
+    margin: 0; padding: 0; list-style: none; text-align: center;
+  }
+  .session-schedule__day {
+    display: grid; align-content: center; gap: .125rem; min-width: 0;
+    padding: .375rem .125rem; border-radius: .5rem;
+    border: 1px solid rgb(212 175 55 / .24); background: rgb(4 15 35 / .65);
+  }
+  .session-schedule__label { color: #cbd5e1; font-size: clamp(.625rem, 2.5vw, .75rem); }
+  .session-schedule__date {
+    color: #fff; font-size: clamp(.8125rem, 3.4vw, 1rem); font-weight: 800;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -335,7 +370,7 @@
                 </div>
             </div>
 
-            <div class="mt-16 reveal">
+            <div id="khoanh-khac" class="mt-16 reveal">
                 <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
                     <div>
                         <span class="section-kicker text-gold-600 text-xs font-bold uppercase tracking-widest">Hình ảnh hoạt động thực tế</span>
@@ -1002,22 +1037,25 @@
 
                     <!-- Đồng hồ đếm ngược (Countdown Timer) -->
                     <div class="border-t border-white/10 pt-5">
-                        <div class="text-xs font-bold text-gold-300 uppercase tracking-wider mb-3 text-center">
-                            Lịch 3 buổi · 19:30 mỗi tối
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 text-center mb-4">
-                            <div class="bg-navy-950 border border-gold-500/30 rounded-xl py-2.5">
-                                <span class="block text-sm font-extrabold text-white">T6 · 08/01</span>
-                                <span class="text-[10px] text-slate-400 uppercase">Buổi 1</span>
+                        <div id="lich-ba-buoi" class="session-schedule" role="group" aria-labelledby="lich-ba-buoi-title">
+                            <div class="session-schedule__header">
+                                <h4 id="lich-ba-buoi-title" class="session-schedule__title">Lịch 3 buổi</h4>
+                                <span class="session-schedule__hours">19:30 mỗi tối</span>
                             </div>
-                            <div class="bg-navy-950 border border-gold-500/30 rounded-xl py-2.5">
-                                <span class="block text-sm font-extrabold text-white">T7 · 09/01</span>
-                                <span class="text-[10px] text-slate-400 uppercase">Buổi 2</span>
-                            </div>
-                            <div class="bg-navy-950 border border-gold-500/30 rounded-xl py-2.5">
-                                <span class="block text-sm font-extrabold text-white">CN · 10/01</span>
-                                <span class="text-[10px] text-slate-400 uppercase">Buổi 3</span>
-                            </div>
+                            <ol class="session-schedule__days" role="list">
+                                <li class="session-schedule__day">
+                                    <span class="session-schedule__label">Buổi 1 · T6</span>
+                                    <time class="session-schedule__date" datetime="2027-01-08">08/01</time>
+                                </li>
+                                <li class="session-schedule__day">
+                                    <span class="session-schedule__label">Buổi 2 · T7</span>
+                                    <time class="session-schedule__date" datetime="2027-01-09">09/01</time>
+                                </li>
+                                <li class="session-schedule__day">
+                                    <span class="session-schedule__label">Buổi 3 · CN</span>
+                                    <time class="session-schedule__date" datetime="2027-01-10">10/01</time>
+                                </li>
+                            </ol>
                         </div>
                         <div class="text-center text-xs text-gold-300 uppercase tracking-widest font-semibold mb-3">
                             Đóng cổng nhận vé miễn phí sau:
