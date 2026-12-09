@@ -28,20 +28,59 @@
   #thap-svg text, svg#thap-svg text { font-size: 10.2px !important; }
   @media (min-width:1024px){ h1 { font-size: 42px !important; line-height:1.16 !important; } }
   h1 { text-wrap: balance; }
-  .hero-v2 { padding-top: clamp(6.25rem, 13vw, 9rem); padding-bottom: clamp(3rem, 7vw, 6.5rem); }
-  .hero-v2 .hero-v2__title { font-size: clamp(1.875rem, 5.8vw, 3.15rem); line-height: 1.16; }
-  .hero-v2__details {
-    display: flex; flex-wrap: wrap; gap: .375rem .9rem; justify-content: center;
-    margin: 0 0 1.125rem; padding: .625rem .875rem; border-radius: .75rem;
-    border: 1px solid rgb(255 255 255 / .16); background: rgb(255 255 255 / .06);
-    color: #f4dfac; font-size: .9rem; line-height: 1.4; font-weight: 700;
+  .v2-site-header {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    background: rgb(8 17 32 / .94); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgb(232 193 116 / .18);
   }
+  .v2-site-header__inner {
+    width: min(100% - 2rem, 73rem); margin-inline: auto; min-height: 4rem;
+    display: flex; align-items: center; justify-content: space-between; gap: .625rem;
+  }
+  .v2-site-header__brand { min-width: 0; color: #fff; font-size: .875rem; font-weight: 800; line-height: 1.2; }
+  .v2-site-header__brand small { display: block; color: #eecb80; font-weight: 500; font-size: .6875rem; margin-top: .25rem; }
+  .v2-site-header__links { display: none; gap: 1.5rem; color: #e3e8f1; font-size: .875rem; align-items: center; }
+  .v2-site-header__links a:hover { color: #f2cd82; }
+  .v2-site-header__cta { flex-shrink: 0; white-space: nowrap; padding: .625rem .75rem; border-radius: .625rem; font-size: .8125rem; font-weight: 800; color: #0b1727; }
+  .hero-v2 {
+    color: #fff; padding-block: clamp(5.5rem, 9vw, 8rem) clamp(2.75rem, 6vw, 5.25rem);
+    background: radial-gradient(ellipse at 85% 26%, #23354a 0%, transparent 52%), #0b1527;
+  }
+  .hero-v2__grid {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem;
+    align-items: center; width: min(100% - 2rem, 73rem); margin-inline: auto;
+  }
+  .hero-v2__offer {
+    display: inline-flex; gap: .4rem; flex-wrap: wrap; align-items: center;
+    max-width: 100%; background: #f2cd82; color: #171d28; font-weight: 800;
+    font-size: .8125rem; border-radius: .45rem; padding: .375rem .625rem; margin-bottom: .9rem;
+  }
+  .hero-v2__eyebrow { color: #f0dba9; font-size: .875rem; font-weight: 700; margin-bottom: .45rem; }
+  .hero-v2 .hero-v2__title { font-size: clamp(1.875rem, 6vw, 3.5rem) !important; line-height: 1.13 !important; margin-bottom: .875rem; max-width: 16ch; }
+  .hero-v2__intro { max-width: 48ch; color: #d8e1ef; font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; }
+  .hero-v2__details { display: flex; flex-wrap: wrap; gap: .375rem .85rem; color: #ffe1a3; font-weight: 700; font-size: .875rem; margin-bottom: 1rem; }
   .hero-v2__details span { white-space: nowrap; }
-  .hero-v2__enroll { width: 100%; min-height: 3rem; text-align: center; }
-  @media (min-width: 1024px) {
-    .hero-v2 .hero-v2__title { font-size: clamp(2.5rem, 4vw, 3.15rem) !important; }
-    .hero-v2__details { justify-content: flex-start; }
-    .hero-v2__enroll { width: auto; }
+  .hero-v2__enroll {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 3rem; padding: .75rem 1.5rem; border-radius: .7rem;
+    color: #0b1727; font-weight: 800;
+  }
+  .hero-v2__note { color: #cad4e4; margin-top: .5rem; font-size: .8125rem; }
+  .hero-v2__portrait {
+    width: min(100%, 29rem); margin: 0 auto; overflow: hidden;
+    border: 1px solid rgb(232 193 116 / .38); border-radius: 1.15rem;
+    background: #101d31; box-shadow: 0 20px 45px rgb(4 10 20 / .3);
+  }
+  .hero-v2__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 20%; }
+  .hero-v2__portrait figcaption { border-top: 1px solid rgb(232 193 116 / .24); padding: .7rem 1rem .8rem; }
+  .hero-v2__portrait figcaption span { display: block; color: #f0ca79; font-size: .75rem; font-weight: 600; }
+  .hero-v2__portrait figcaption strong { display: block; color: #fff; font-size: 1.05rem; font-weight: 800; }
+  @media (min-width: 640px) { .hero-v2__enroll { width: auto; } }
+  @media (min-width: 850px) {
+    .v2-site-header__links { display: flex; }
+    .v2-site-header__inner { min-height: 4.5rem; }
+    .hero-v2__grid { grid-template-columns: minmax(0, 1.17fr) minmax(0, .83fr); gap: clamp(2rem, 6vw, 5rem); }
+    .hero-v2__portrait img { aspect-ratio: 8 / 9; }
   }
   #dien-gia { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
   #thuc-trang { padding-top: clamp(2.25rem, 5vw, 4rem); }
@@ -104,171 +143,43 @@
 
     <div class="visual-progress" id="visual-progress" aria-hidden="true"></div>
 
-    <!-- ==================== THANH ĐIỀU HƯỚNG (STICKY NAVBAR) ==================== -->
-    <header class="fixed top-0 inset-x-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Logo Thương Hiệu -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-gold group-hover:scale-105 transition-transform">
-                        <!-- SVG Biểu tượng Vương miện / Kim chỉ nam Lãnh đạo -->
-                        <svg class="w-6 h-6 text-navy-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="block text-white font-bold tracking-wider text-sm sm:text-base uppercase">Kỷ Nguyên Khai Sáng</span>
-                        <span class="block text-gold-400 text-[11px] font-medium tracking-widest uppercase">Executive Leadership</span>
-                    </div>
-                </a>
-
-                <!-- Menu Desktop -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                    <a href="#dien-gia" class="hover:text-gold-400 transition-colors">Diễn giả</a>
-                    <a href="#thuc-trang" class="hover:text-gold-400 transition-colors">Thực trạng Doanh nghiệp</a>
-                    <a href="#ba-tu-duy" class="hover:text-gold-400 transition-colors">3 Cấp độ Tư duy</a>
-                    <a href="#tru-cot-leader" class="hover:text-gold-400 transition-colors">3 Trụ cột Leader</a>
-                    <a href="#lo-trinh" class="hover:text-gold-400 transition-colors">Lộ trình 3 Buổi</a>
-                </nav>
-
-                <!-- Nút CTA Header -->
-                <div class="flex items-center gap-3">
-                    <a href="#dang-ky" class="btn-gold-gradient text-navy-950 font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-gold inline-flex items-center gap-2">
-                        <span>Nhận Vé Miễn Phí</span>
-                        <svg class="w-4 h-4 hidden sm:inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
+    <header class="v2-site-header">
+        <div class="v2-site-header__inner">
+            <a class="v2-site-header__brand" href="#">
+                Kỷ Nguyên Khai Sáng
+                <small>Chương trình cho chủ doanh nghiệp</small>
+            </a>
+            <nav class="v2-site-header__links" aria-label="Nội dung chính">
+                <a href="#dien-gia">Diễn giả</a>
+                <a href="#lo-trinh">Lộ trình</a>
+                <a href="#lich-ba-buoi">Lịch học</a>
+            </nav>
+            <a href="#dang-ky" class="v2-site-header__cta btn-gold-gradient">Giữ suất miễn phí</a>
         </div>
     </header>
 
-    <!-- ==================== 1. HERO SECTION ==================== -->
-    <section class="hero-bg hero-v2 relative overflow-hidden">
-        <div class="absolute inset-0 grid-pattern pointer-events-none"></div>
-        <div class="hero-orbit"></div>
-        
-        <!-- Vòng sáng trang trí -->
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                
-                <!-- Cột Trái: Thông điệp & CTA -->
-                <div class="lg:col-span-7 text-center lg:text-left">
-                    <p class="text-gold-300 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4">
-                        Chuyển Dịch Tư Duy Làm Chủ · Cùng ThS. Dương Minh Triết
-                    </p>
-                    <h1 class="hero-v2__title font-serif font-bold text-white tracking-tight mb-4">
-                        3 buổi Zoom <span class="text-gradient-gold">miễn phí</span> cho chủ doanh nghiệp
-                    </h1>
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-5">
-                        Nhận diện điểm nghẽn dòng tiền, nhân sự và vận hành để biết doanh nghiệp nên bắt đầu tháo gỡ từ đâu.
-                    </p>
-                    <div class="hero-v2__details" aria-label="Lịch học">
-                        <span>08–10/01/2027</span>
-                        <span>19:30 mỗi tối (giờ Việt Nam)</span>
-                    </div>
-                    <div class="flex flex-col items-center lg:items-start">
-                        <a href="#dang-ky" class="hero-v2__enroll btn-gold-gradient text-navy-950 font-extrabold text-base px-8 py-3 rounded-2xl shadow-gold-lg inline-flex items-center justify-center">
-                            Giữ suất miễn phí
-                        </a>
-                        <p class="text-slate-300 text-sm mt-3">Nhận lịch học và hướng dẫn tham gia sau khi đăng ký.</p>
-                    </div>
+    <section class="hero-v2" aria-labelledby="hero-v2-title">
+        <div class="hero-v2__grid">
+            <div>
+                <p class="hero-v2__offer">MIỄN PHÍ 100% <span aria-hidden="true">·</span> 3 BUỔI QUA ZOOM</p>
+                <p class="hero-v2__eyebrow">Chuyển Dịch Tư Duy Làm Chủ</p>
+                <h1 id="hero-v2-title" class="hero-v2__title font-serif font-bold">Gỡ điểm nghẽn để doanh nghiệp vận hành tốt hơn</h1>
+                <p class="hero-v2__intro">Cùng ThS. Dương Minh Triết nhận diện vướng mắc về dòng tiền, nhân sự và vận hành để biết nên bắt đầu tháo gỡ từ đâu.</p>
+                <div class="hero-v2__details" aria-label="Lịch học">
+                    <span>08–10/01/2027</span>
+                    <span>19:30 mỗi tối (giờ Việt Nam)</span>
                 </div>
-
-                <!-- Cột Phải: Đồ họa Vector 3D/SVG Tháp Chuyển Hóa Tư Duy & Vé Mời VIP -->
-                <div class="lg:col-span-5">
-                    <div class="relative bg-navy-800/70 border border-gold-500/30 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl">
-                        <!-- Header Thẻ Đồ Họa -->
-                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                            <div>
-                                <span class="text-xs font-semibold uppercase tracking-widest text-gold-400">Bản Đồ Chuyển Hóa</span>
-                                <h3 class="text-white font-bold text-lg mt-0.5">Thang Tiến Hóa Của Người Làm Chủ</h3>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">3 Cấp Độ</span>
-                        </div>
-
-                        <!-- Biểu đồ SVG Trực Quan: 3 Cấp độ từ Nghệ Sĩ -> Quản Lý -> Leader -->
-                        <div class="w-full">
-                            <svg viewBox="0 0 420 290" class="w-full h-auto drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#FDE68A"/>
-                                        <stop offset="50%" stop-color="#D4AF37"/>
-                                        <stop offset="100%" stop-color="#B48E22"/>
-                                    </linearGradient>
-                                    <linearGradient id="navyCard" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#1E293B"/>
-                                        <stop offset="100%" stop-color="#0F172A"/>
-                                    </linearGradient>
-                                    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                                        <feGaussianBlur stdDeviation="6" result="blur" />
-                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                                    </filter>
-                                </defs>
-
-                                <!-- Đường trục tăng trưởng phía sau -->
-                                <path d="M40 245 C 140 235, 220 160, 365 45" stroke="url(#goldGrad)" stroke-width="3" stroke-dasharray="6 6" opacity="0.5"/>
-                                <polygon points="372,38 356,43 367,54" fill="#FBBF24" />
-
-                                <!-- Cấp độ 3: ĐỈNH CAO - LEADER KỶ NGUYÊN MỚI -->
-                                <g transform="translate(30, 20)">
-                                    <rect x="0" y="0" width="360" height="72" rx="16" fill="url(#goldGrad)" filter="url(#glow)" opacity="0.18"/>
-                                    <rect x="0" y="0" width="360" height="72" rx="16" fill="#131C38" stroke="url(#goldGrad)" stroke-width="2"/>
-                                    <!-- Icon Vương miện -->
-                                    <circle cx="38" cy="36" r="20" fill="url(#goldGrad)"/>
-                                    <path d="M29 41L31 31L38 36L45 31L47 41H29Z" fill="#060B19"/>
-                                    <text x="72" y="31" fill="#FDE68A" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="12.5">CẤP 3: TƯ DUY LEADER THỰC THỤ</text>
-                                    <text x="72" y="51" fill="#E2E8F0" font-family="Be Vietnam Pro, sans-serif" font-weight="400" font-size="10.3">Trái tim yêu thương • Sứ mệnh rõ • Đội nhóm vô địch</text>
-                                    </g>
-
-                                <!-- Mũi tên chuyển dịch 2 -> 3 -->
-                                <path d="M210 112 L210 96 M204 102 L210 96 L216 102" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                                <!-- Cấp độ 2: TƯ DUY QUẢN LÝ -->
-                                <g transform="translate(30, 116)">
-                                    <rect x="0" y="0" width="360" height="68" rx="16" fill="url(#navyCard)" stroke="#475569" stroke-width="1.5"/>
-                                    <circle cx="38" cy="34" r="18" fill="#334155"/>
-                                    <rect x="30" y="26" width="16" height="16" rx="3" stroke="#94A3B8" stroke-width="2"/>
-                                    <text x="72" y="30" fill="#CBD5E1" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12.3">CẤP 2: TƯ DUY QUẢN LÝ</text>
-                                    <text x="72" y="49" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="10">Giỏi quy trình nhưng bế tắc, không thể mở rộng</text>
-                                    </g>
-
-                                <!-- Mũi tên chuyển dịch 1 -> 2 -->
-                                <path d="M210 204 L210 188 M204 194 L210 188 L216 194" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                                <!-- Cấp độ 1: TƯ DUY NGHỆ SĨ -->
-                                <g transform="translate(30, 208)">
-                                    <rect x="0" y="0" width="360" height="68" rx="16" fill="#0F172A" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
-                                    <circle cx="38" cy="34" r="18" fill="#1E293B"/>
-                                    <circle cx="38" cy="34" r="7" stroke="#64748B" stroke-width="2"/>
-                                    <text x="72" y="30" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12.3">CẤP 1: TƯ DUY NGHỆ SĨ</text>
-                                    <text x="72" y="49" fill="#64748B" font-family="Be Vietnam Pro, sans-serif" font-size="10">Làm theo cảm hứng, thích thì làm, chán thì nghỉ</text>
-                                    </g>
-                            </svg>
-                        </div>
-
-                        <!-- Thanh chân thẻ: Học phí gốc vs Miễn phí -->
-                        <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
-                            <div>
-                                <span class="text-xs text-slate-400 block">Học phí niêm yết:</span>
-                                <span class="text-slate-400 line-through font-semibold text-sm">5.900.000 VNĐ</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs text-gold-400 font-semibold block">Tài trợ Kỷ nguyên Khai sáng:</span>
-                                <span class="text-white font-extrabold text-xl">0 VNĐ <span class="text-xs font-normal text-emerald-400">(Miễn phí)</span></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+                <a href="#dang-ky" class="hero-v2__enroll btn-gold-gradient">Giữ suất miễn phí</a>
+                <p class="hero-v2__note">0 đồng học phí. Nhận hướng dẫn tham gia sau khi đăng ký.</p>
             </div>
+            <figure class="hero-v2__portrait">
+                <img src="https://duongminhtriet.com/wp-content/uploads/dmt-assets/chan-dung-ngoi.jpg"
+                     alt="Chân dung ThS. Dương Minh Triết" width="880" height="1100"
+                     fetchpriority="high" loading="eager" decoding="async" referrerpolicy="strict-origin-when-cross-origin">
+                <figcaption><span>Diễn giả chương trình</span><strong>ThS. Dương Minh Triết</strong></figcaption>
+            </figure>
         </div>
     </section>
-
 
     <!-- ==================== DIỄN GIẢ: HỒ SƠ & HÌNH ẢNH THẬT ==================== -->
     <section id="dien-gia" class="py-20 sm:py-24 bg-white relative overflow-hidden">
