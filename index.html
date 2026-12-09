@@ -1418,6 +1418,13 @@
                         formContainer.classList.add('hidden');
                         successMessage.classList.remove('hidden');
                         successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        // ghi nhận chuyển đổi trong GA4 (form_submit của GA4 bắt mọi form, không riêng form này)
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'dang_ky_thanh_cong', {
+                                vai_tro: role.value || 'khong_ro',
+                                page_location: location.href
+                            });
+                        }
                         // 10 giây sau chuyển sang trang hướng dẫn vào nhóm Zalo
                         let conLai = 10;
                         window.__demZalo = setInterval(() => {
