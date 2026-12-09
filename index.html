@@ -31,6 +31,25 @@
   #dien-gia { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
   #thuc-trang { padding-top: clamp(2.25rem, 5vw, 4rem); }
   #khoanh-khac { scroll-margin-top: 6rem; }
+  .course-visual {
+    overflow: hidden; border: 1px solid #e4ded1; border-radius: 1rem;
+    background: #f8f4ee; margin-inline: auto;
+  }
+  .course-visual img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .course-visual figcaption {
+    padding: .625rem .875rem; font-size: .8125rem; line-height: 1.5; color: #475569;
+  }
+  .course-visual--roadmap { max-width: 49rem; margin-block: -1.25rem 2.5rem; }
+  .course-visual--roadmap img { object-position: center 49%; }
+  .course-visual--audience {
+    margin-top: 1.25rem; border-color: rgb(255 255 255 / .17); background: #121e35;
+  }
+  .course-visual--audience img { object-position: center 43%; }
+  .course-visual--audience figcaption { color: #e0e6f2; }
+  @media (max-width: 639px) {
+    .course-visual img { aspect-ratio: 16 / 10; }
+    .course-visual--roadmap { margin-block: -1.5rem 2rem; }
+  }
   .session-schedule {
     margin-bottom: 1rem;
     padding: clamp(.625rem, 2vw, .875rem);
@@ -814,6 +833,12 @@
                 </p>
             </div>
 
+            <figure class="course-visual course-visual--roadmap">
+                <img src="/assets/minh-hoa-hoc-truc-tuyen-buoi-toi.webp" width="1200" height="800" loading="lazy" decoding="async"
+                     alt="Một người ghi chép bên máy tính khi tham gia buổi học trực tuyến vào buổi tối.">
+                <figcaption>Ảnh minh họa tạo bằng AI · Góc học trực tuyến buổi tối.</figcaption>
+            </figure>
+
             <!-- Timeline 3 Buổi -->
             <div class="space-y-8 relative before:hidden md:before:block before:absolute before:left-1/2 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-gold-400 before:via-navy-800 before:to-gold-500">
                 
@@ -941,6 +966,11 @@
                         <p class="text-slate-300 text-sm leading-relaxed">
                             Dù bạn đang điều hành một doanh nghiệp hàng chục nhân sự hay đang chuẩn bị những bước đi đầu tiên để khởi nghiệp, nền tảng tư duy Leader chính là bệ phóng quyết định thành bại.
                         </p>
+                        <figure class="course-visual course-visual--audience">
+                            <img src="/assets/minh-hoa-thao-luan-doanh-nghiep.webp" width="1200" height="800" loading="lazy" decoding="async"
+                                 alt="Bốn chủ doanh nghiệp Việt Nam trao đổi ý tưởng và ghi chú quanh bàn.">
+                            <figcaption>Ảnh minh họa tạo bằng AI · Trao đổi giữa các chủ doanh nghiệp.</figcaption>
+                        </figure>
                     </div>
                     <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
