@@ -278,9 +278,6 @@
                 <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy-900 leading-tight mb-4">
                     Gặp Gỡ Diễn Giả <span class="text-gold-600">Dương Minh Triết</span>
                 </h2>
-                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-                    Hình ảnh và thông tin được tham khảo từ website chính thức duongminhtriet.com.
-                </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -363,9 +360,6 @@
                         <figcaption class="p-4 text-sm text-white font-medium">Hình ảnh Thầy trực tiếp dẫn dắt và tương tác cùng học viên</figcaption>
                     </figure>
                 </div>
-                <p class="text-xs text-slate-500 mt-4 text-center">
-                    Hình ảnh sử dụng từ website duongminhtriet.com; vui lòng giữ nguồn và kiểm tra quyền sử dụng trước khi xuất bản quảng cáo.
-                </p>
             </div>
         </div>
     </section>
@@ -1130,22 +1124,30 @@
                         <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mb-3">
                             Chúc Mừng <span id="confirmed-name" class="text-gold-600">Bạn</span> Đã Sở Hữu Vé Tham Dự!
                         </h3>
-                        <p class="text-slate-600 text-sm leading-relaxed max-w-md mx-auto mb-6">
-                            Thông tin đã được kiểm tra trên trang xem thử cho số điện thoại <strong id="confirmed-phone" class="text-navy-900"></strong>. Để nhận vé và đường dẫn Zoom thật, biểu mẫu cần được kết nối với hệ thống đăng ký của Ban Tổ Chức.
+                        <p class="text-slate-600 text-sm leading-relaxed max-w-md mx-auto mb-4">
+                            Hệ thống đã ghi nhận đăng ký cho số <strong id="confirmed-phone" class="text-navy-900"></strong>.
+                            Thư xác nhận và lịch 3 buổi đang được gửi tới email anh/chị vừa điền — nếu sau 5 phút chưa thấy, anh/chị kiểm thêm mục <em>Quảng cáo</em> và <em>Spam</em>.
+                        </p>
+                        <p class="text-navy-900 font-bold text-sm mb-6">
+                            Tự chuyển sang trang hướng dẫn vào nhóm Zalo sau <span id="cd-zalo" class="text-gold-600">10</span> giây…
                         </p>
 
                         <div class="bg-ivory border border-slate-200 rounded-2xl p-5 max-w-md mx-auto text-left mb-6">
-                            <div class="text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Bước tiếp theo để không bỏ lỡ lịch học:</div>
+                            <div class="text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Hai việc cần làm ngay</div>
                             <ol class="list-decimal list-inside space-y-2 text-xs text-slate-700">
-                                <li>Kiểm tra hộp thư Email (bao gồm mục Quảng cáo/Spam) để nhận vé điện tử.</li>
-                                <li>Kết nối Zalo với Ban Tổ Chức để nhận tài liệu chuẩn bị trước Buổi 1.</li>
-                                <li>Sắp xếp không gian yên tĩnh và có mặt trước giờ khai giảng 15 phút.</li>
+                                <li><strong>Kiểm tra email</strong> — thư từ info@duongminhtriet.com, có lịch 3 buổi và đường vào phòng học.</li>
+                                <li><strong>Vào nhóm Zalo</strong> — nơi thầy gửi thông báo lịch, tài liệu chuẩn bị và nhắc trước mỗi buổi.</li>
                             </ol>
                         </div>
 
-                        <button type="button" id="reset-form-btn" class="text-sm font-semibold text-navy-800 hover:text-gold-600 underline">
-                            Đăng ký thêm cho cộng sự / đồng sáng lập
-                        </button>
+                        <a href="https://zalo.me/g/kdoss7wklp400h0sfxjz" class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-gold transition-colors mb-5">
+                            VÀO NHÓM ZALO NGAY
+                        </a>
+                        <div>
+                            <button type="button" id="reset-form-btn" class="text-sm font-semibold text-navy-800 hover:text-gold-600 underline">
+                                Đăng ký thêm cho cộng sự / đồng sáng lập
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1398,6 +1400,18 @@
                         document.getElementById('confirmed-phone').textContent = phone.value.trim();
                         formContainer.classList.add('hidden');
                         successMessage.classList.remove('hidden');
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        // 10 giây sau chuyển sang trang hướng dẫn vào nhóm Zalo
+                        let conLai = 10;
+                        window.__demZalo = setInterval(() => {
+                            conLai -= 1;
+                            const o = document.getElementById('cd-zalo');
+                            if (o) o.textContent = conLai > 0 ? conLai : 0;
+                            if (conLai <= 0) {
+                                clearInterval(window.__demZalo);
+                                window.location.href = '/zalo/';
+                            }
+                        }, 1000);
                     }).catch(() => {
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = '<span>HOÀN TẤT ĐĂNG KÝ MIỄN PHÍ</span>';
@@ -1411,6 +1425,7 @@
 
             if (resetFormBtn) {
                 resetFormBtn.addEventListener('click', () => {
+                    if (window.__demZalo) { clearInterval(window.__demZalo); window.__demZalo = null; }
                     form.reset();
                     const submitBtn = document.getElementById('submit-btn');
                     submitBtn.disabled = false;
