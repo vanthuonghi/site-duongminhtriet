@@ -36,7 +36,16 @@ h1{font-size:clamp(1.9rem,5.8vw,3.25rem);line-height:1.08;letter-spacing:-.04em;
 .lede{font-size:1rem;line-height:1.5;color:var(--muted);margin-bottom:.7rem;max-width:52ch}
 .date{font-size:.875rem;font-weight:800;color:#263b58;margin-bottom:.75rem}.date span{display:inline-block;white-space:nowrap;margin-right:.45rem}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:2.85rem;padding:.62rem 1rem;border:0;border-radius:.55rem;background:var(--navy);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}.button:hover{background:var(--navy-hover)}.button:disabled{opacity:.7;cursor:wait}
-.hero-link{width:100%;margin-bottom:.75rem}.speaker{display:flex;align-items:center;gap:.625rem;margin:0;color:var(--muted);font-size:.85rem}.speaker img{display:block;width:3.125rem;height:3.125rem;border-radius:999px;object-fit:cover;object-position:50% 18%;border:1px solid #d1b87d;background:#eee0bc}.speaker strong{display:block;color:var(--ink);font-size:.95rem}
+.hero-link{width:100%;margin-bottom:.85rem}
+.proof{display:grid;gap:.63rem;max-width:36rem}
+.speaker,.proof-photo{display:flex;align-items:center;gap:.72rem;margin:0;min-width:0;padding:.57rem .65rem;background:rgb(255 255 255 / .76);border:1px solid var(--stroke);border-radius:.65rem;color:var(--muted);font-size:.85rem;line-height:1.36}
+.speaker img{display:block;flex:none;width:3.8rem;height:3.8rem;border-radius:.5rem;object-fit:cover;object-position:50% 20%;background:#eee0bc}
+.speaker strong,.proof-photo strong{display:block;color:var(--ink);font-size:.94rem;margin-bottom:.16rem}
+.proof-photo img{display:block;flex:none;width:clamp(5.8rem,24vw,8.75rem);height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 48%;background:#eee0bc;border-radius:.35rem}
+.proof-photo figcaption{min-width:0}
+.agenda-cta{margin:1rem 0 0}
+@media(max-width:24rem){.speaker,.proof-photo{gap:.55rem;padding:.52rem}.proof-photo img{width:5.8rem}}
+
 .card{min-width:0;padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--stroke);border-radius:.8rem;background:var(--paper);box-shadow:0 6px 25px rgb(23 38 64 / .07);scroll-margin-top:1rem}
 .card h2{font-size:clamp(1.32rem,3vw,1.7rem);letter-spacing:-.025em;line-height:1.18;margin-bottom:.35rem}
 .form-intro{color:var(--muted);font-size:.89rem;margin-bottom:.75rem}
@@ -70,10 +79,19 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 <div class="intro">
 <p class="tag">DÀNH CHO CHỦ DOANH NGHIỆP <span aria-hidden="true">·</span> 0 ĐỒNG HỌC PHÍ</p>
 <h1 id="tieu-de">3 buổi Zoom miễn phí để gỡ điểm nghẽn doanh nghiệp</h1>
-<p class="lede">Cùng ThS. Dương Minh Triết nhìn lại dòng tiền, nhân sự và cách vận hành để biết việc nào cần tháo gỡ trước.</p>
+<p class="lede">Cùng ThS. Dương Minh Triết xác định điểm nghẽn cần xử lý trước, nhìn lại cách giao việc và chọn việc nên chuẩn hóa để đội ngũ bớt phụ thuộc vào người chủ.</p>
 <p class="date"><span>08–10/01/2027</span><span>19:30 mỗi tối, giờ Việt Nam</span></p>
 <a class="button hero-link" href="#dang-ky">Giữ suất miễn phí</a>
-<div class="speaker"><img src="https://duongminhtriet.com/wp-content/uploads/dmt-assets/chan-dung-ngoi.jpg" width="50" height="50" decoding="async" alt="ThS. Dương Minh Triết"><div><strong>ThS. Dương Minh Triết</strong>Diễn giả chương trình Chuyển Dịch Tư Duy Làm Chủ</div></div>
+<div class="proof" aria-label="Diễn giả và hình ảnh hoạt động">
+  <div class="speaker">
+    <img src="/assets/dmt-portrait-v3.webp" width="220" height="275" decoding="async" alt="">
+    <div><strong>ThS. Dương Minh Triết</strong>Nhà đào tạo về lãnh đạo và phát triển con người. Trực tiếp dẫn dắt cả 3 buổi Zoom.</div>
+  </div>
+  <figure class="proof-photo">
+    <img src="/assets/dmt-training-v3.webp" width="640" height="427" decoding="async" alt="Thầy Dương Minh Triết tương tác với học viên trong hội trường">
+    <figcaption><strong>Hình ảnh hoạt động thực tế</strong>Thầy Triết trao đổi với học viên tại một sự kiện trước đây.</figcaption>
+  </figure>
+</div>
 </div>
 <section class="card" id="dang-ky" tabindex="-1" aria-labelledby="dang-ky-title">
 <div id="form-container">
@@ -112,10 +130,11 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 <section class="band" id="lich-hoc" aria-labelledby="lich-title"><div class="wrap">
 <h2 id="lich-title">Bạn sẽ học gì trong 3 buổi?</h2>
 <ol class="agenda">
-<li><strong><time datetime="2027-01-08T19:30:00+07:00">08/01</time> · Nhìn rõ điểm nghẽn</strong><span>Nhận diện vướng mắc về dòng tiền, nhân sự và vai trò của người chủ.</span></li>
-<li><strong><time datetime="2027-01-09T19:30:00+07:00">09/01</time> · Dẫn dắt đội ngũ</strong><span>Làm rõ sứ mệnh và cách truyền đạt để nhân sự chủ động hơn.</span></li>
-<li><strong><time datetime="2027-01-10T19:30:00+07:00">10/01</time> · Xây cách vận hành</strong><span>Xem cách tổ chức đội ngũ để doanh nghiệp bớt phụ thuộc vào người chủ.</span></li>
+<li><strong><time datetime="2027-01-08T19:30:00+07:00">08/01</time> · Nhìn rõ điểm nghẽn</strong><span>Rà lại dòng tiền, nhân sự và vai trò của người chủ để chọn vấn đề nên ưu tiên.</span></li>
+<li><strong><time datetime="2027-01-09T19:30:00+07:00">09/01</time> · Dẫn dắt đội ngũ</strong><span>Làm rõ mục tiêu chung và cách truyền đạt kỳ vọng để đội ngũ chủ động hơn.</span></li>
+<li><strong><time datetime="2027-01-10T19:30:00+07:00">10/01</time> · Xây cách vận hành</strong><span>Nhận diện những việc đang phụ thuộc vào người chủ và xem việc nào có thể đưa vào quy trình.</span></li>
 </ol>
+<p class="agenda-cta"><a class="button" href="#dang-ky">Giữ suất miễn phí</a></p>
 </div></section>
 <section class="faq" aria-labelledby="faq-title"><div class="wrap">
 <h2 id="faq-title">Thông tin trước khi đăng ký</h2>
