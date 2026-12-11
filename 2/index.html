@@ -143,7 +143,9 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
   </form>
   <div class="confirmation" id="xac-minh-email" tabindex="-1" hidden>
     <h3>Kiểm tra email để hoàn tất đăng ký</h3>
-    <p>Mở thư xác minh, rồi bấm nút <strong>Xác nhận email</strong>. Nếu chưa thấy thư, hãy kiểm tra mục Quảng cáo hoặc Thư rác.</p>
+    <p>Thông tin đã được ghi nhận. Trang sẽ tự chuyển sang bước tiếp theo sau <strong id="dem-nguoc">10</strong> giây — hoặc bấm nút bên dưới để vào ngay.</p>
+    <p class="form-intro" style="margin-top:6px">Bước tiếp theo: kiểm tra email (cả mục Quảng cáo/Thư rác) và vào nhóm Zalo để nhận lịch 3 buổi.</p>
+    <p><a class="button" id="vao-zalo" href="/zalo/">Vào nhóm Zalo ngay</a></p>
     <button class="text-button" id="doi-email" type="button">Dùng email khác</button>
   </div>
   <div class="form-help">
@@ -203,79 +205,37 @@ function showError(message,allowDirect=false){
   retry.hidden=false;
 }
 
-form.addEventListener('formdata',event=>{
-  event.formData.set(fullName.name,fullName.value.trim().replace(/\s+/g,' '));
-  event.formData.set(phone.name,phone.value.replace(/[\s().-]/g,'').replace(/^(?:0|\+84)/,''));
-});
+const ENDPOINT='https://duongminhtriet.com/wp-json/mt/v1/lead';
+let hen=null;
 
 form.addEventListener('submit',async event=>{
-  if(submit.disabled||form.hidden){
-    event.preventDefault();
-    return;
-  }
-  retry.hidden=true;
-  const normalizedName=fullName.value.trim().replace(/\s+/g,' ');
-  const normalizedPhone=phone.value.replace(/[\s().-]/g,'');
-  if(normalizedName.length<2){
-    event.preventDefault();
-    showError('Anh/chị vui lòng nhập đầy đủ họ và tên.');
-    fullName.focus();
-    return;
-  }
-  if(!/^(?:0|\+84)[35789]\d{8}$/.test(normalizedPhone)){
-    event.preventDefault();
-    showError('Anh/chị vui lòng nhập số điện thoại Zalo hợp lệ.');
-    phone.focus();
-    return;
-  }
-  if(event.submitter===direct)return;
+  if(event.submitter===direct)return;              // nút dự phòng: POST thẳng sang Brevo
   event.preventDefault();
-  const fields=new FormData(form);
-  const endpoint=new URL(form.action);
-  endpoint.searchParams.set('isAjax','1');
-  const request=new AbortController();
-  const timer=setTimeout(()=>request.abort(),18000);
-  submit.disabled=true;
-  submit.textContent='Đang gửi…';
-  form.setAttribute('aria-busy','true');
-  try{
-    const response=await fetch(endpoint,{method:'POST',body:fields,signal:request.signal});
-    const result=await response.json();
-    if(result?.success===false){
-      const invalid=result.errors||{};
-      const field=invalid.EMAIL?email:invalid.SMS?phone:invalid.LASTNAME?fullName:null;
-      const serverMessage=typeof result.message==='string'?result.message.trim():'';
-      const message=field===email?'Brevo yêu cầu kiểm tra lại địa chỉ email.':
-        field===phone?'Brevo yêu cầu kiểm tra lại số điện thoại Zalo.':
-        field===fullName?'Brevo yêu cầu kiểm tra lại họ và tên.':
-        serverMessage.slice(0,220)||'Brevo chưa tiếp nhận đăng ký. Anh/chị vui lòng kiểm tra thông tin rồi thử lại.';
-      showError(message,!field);
-      if(field)field.focus();
-      return;
-    }
-    if(!response.ok||result?.success!==true)throw new Error('Không đọc được xác nhận từ Brevo');
-  }catch{
-    showError('Trang chưa đọc được phản hồi của Brevo. Anh/chị kiểm tra hộp thư trước. Nếu chưa có thư xác minh, hãy bấm nút bên dưới để gửi trực tiếp.',true);
-    return;
-  }finally{
-    clearTimeout(timer);
-    submit.disabled=false;
-    submit.textContent='Giữ suất miễn phí';
-    form.removeAttribute('aria-busy');
-  }
-  form.hidden=true;
-  confirmation.hidden=false;
-  confirmation.focus();
-  gtag('event','gui_form_brevo',{landing_variant:'v3',destination:'brevo'});
-});
-
-useAnother.addEventListener('click',()=>{
-  form.reset();
   retry.hidden=true;
-  email.setCustomValidity('');
-  confirmation.hidden=true;
-  form.hidden=false;
-  email.focus();
+
+  const hoTen=fullName.value.trim().replace(/\s+/g,' ');
+  const soDienThoai=phone.value.replace(/[\s().-]/g,'');
+  if(hoTen.length<2){showError('Anh/chị vui lòng nhập đầy đủ họ và tên.');fullName.focus();return;}
+  if(!/^(?:0|\+84)[35789]\d{8}$/.test(soDienThoai)){showError('Anh/chị vui lòng nhập số điện thoại Zalo hợp lệ.');phone.focus();return;}
+  if(form.querySelector('input[name="email_address_check"]').value){return;}
+
+  submit.disabled=true;submit.textContent='Đang gửi…';form.setAttribute('aria-busy','true');
+  try{
+    const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ten:hoTen,email:email.value.trim(),dien_thoai:soDienThoai,vai_tro:role.value})});
+    const ketQua=await response.json().catch(()=>({}));
+    if(!response.ok||ketQua.ok!==true)throw new Error('chưa nhận');
+    form.hidden=true;confirmation.hidden=false;confirmation.focus();
+    gtag('event','dang_ky_thanh_cong',{landing_variant:'v2',destination:'brevo'});
+    let conLai=10;const dem=document.getElementById('dem-nguoc');
+    if(dem)dem.textContent=conLai;
+    hen=setInterval(()=>{conLai-=1;if(dem)dem.textContent=Math.max(conLai,0);
+      if(conLai<=0){clearInterval(hen);location.href='/zalo/';}},1000);
+  }catch(e){
+    showError('Chưa gửi được thông tin. Anh/chị kiểm tra kết nối rồi thử lại, hoặc bấm nút bên dưới để gửi trực tiếp.',true);
+  }finally{
+    submit.disabled=false;submit.textContent='Giữ suất miễn phí';form.removeAttribute('aria-busy');
+  }
 });
 </script>
 </body>
