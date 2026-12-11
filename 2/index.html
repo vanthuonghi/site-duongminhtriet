@@ -120,9 +120,9 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 </div>
 <div class="success" id="success-message" hidden tabindex="-1" role="status">
 <h2>Đăng ký thành công</h2>
-<p>Hệ thống đã ghi nhận suất của bạn. Hãy kiểm tra email đã nhập; nếu chưa thấy, xem thêm mục Quảng cáo hoặc Spam.</p>
-<a class="button" href="/zalo/">Xem hướng dẫn vào nhóm Zalo</a>
-<p class="notice">Bạn chọn mở Zalo khi sẵn sàng. Trang không tự chuyển.</p>
+<p>Hệ thống đã ghi nhận suất của anh/chị. Trang hướng dẫn có lịch 3 buổi, nút vào nhóm Zalo và nội dung chuẩn bị trước lớp.</p>
+<a class="button" id="next-steps" href="/2/cam-on/">Mở hướng dẫn tham gia</a>
+<p class="notice">Thư xác nhận sẽ được gửi đến email đã nhập. Anh/chị có thể kiểm tra thêm mục Quảng cáo hoặc Spam.</p>
 </div>
 </section>
 </div>
@@ -161,7 +161,7 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
  const notice=document.getElementById('du-lieu');
  document.querySelector('a[href="#du-lieu"]').addEventListener('click',()=>{notice.open=true;});
  form.addEventListener('submit',async e=>{
-   e.preventDefault(); if(pending)return;
+   e.preventDefault(); if(pending||btn.disabled)return;
    status.hidden=true;
    const values={ten:fields.fullName.value.trim(),email:fields.email.value.trim(),dien_thoai:fields.phone.value.trim(),vai_tro:fields.role.value,website:document.getElementById('website').value};
    const errors={
@@ -181,12 +181,27 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
      const done=document.getElementById('success-message');done.hidden=false;
      document.getElementById('dang-ky').setAttribute('aria-labelledby','signup-success-title');
      done.querySelector('h2').id='signup-success-title';
-     if(typeof gtag==='function')gtag('event','dang_ky_thanh_cong',{landing_variant:'v3',page_location:location.href});
      done.focus();
    }catch{
      status.textContent='Chưa gửi được đăng ký. Thông tin bạn đã nhập vẫn còn; vui lòng thử lại.';
      status.hidden=false; btn.disabled=false; btn.textContent='Giữ suất miễn phí';
+     return;
    }finally{pending=false;form.removeAttribute('aria-busy');}
+   const nextSteps=document.getElementById('next-steps');
+   const openNextSteps=()=>{
+     clearTimeout(redirect);
+     if(redirect===null)return;
+     redirect=null;
+     window.location.assign(nextSteps.href);
+   };
+   let redirect=setTimeout(openNextSteps,1300);
+   nextSteps.addEventListener('click',()=>{
+     clearTimeout(redirect);
+     redirect=null;
+   },{once:true});
+   if(typeof gtag==='function')gtag('event','dang_ky_thanh_cong',{
+     landing_variant:'v3',page_location:location.href,event_callback:openNextSteps,event_timeout:1200
+   });
  });
  btn.disabled=false;
 })();
