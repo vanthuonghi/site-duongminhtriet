@@ -49,10 +49,14 @@ h1{font-size:clamp(1.9rem,5.8vw,3.25rem);line-height:1.08;letter-spacing:-.04em;
 .card{min-width:0;padding:clamp(1.25rem,4vw,2.15rem);border:1px solid #263e60;border-radius:1rem;color:#fff;background:radial-gradient(ellipse at 95% 0%,#23496f 0%,transparent 62%),#142c4c;box-shadow:0 16px 36px rgb(23 38 64 / .17);scroll-margin-top:1rem}
 .card h2{font-size:clamp(1.55rem,4.1vw,2.2rem);letter-spacing:-.036em;line-height:1.12;margin:0 0 .52rem}
 .form-intro{color:#e0e9f4;font-size:.96rem;margin:0 0 1.3rem}
+.registration-fields{display:grid;gap:.82rem}
+.registration-field{min-width:0}
+.registration-field.full{grid-column:1/-1}
+@media(min-width:36rem) and (max-width:51.99rem),(min-width:62rem){.registration-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .form-label{display:block;margin-bottom:.36rem;color:#fff;font-size:.91rem;font-weight:750}
-.email-input{width:100%;min-height:3.05rem;border:1px solid #b7c5d6;border-radius:.55rem;padding:.56rem .75rem;color:#12213a;background:#fff;font:inherit}
-.email-input::placeholder{color:#52627a}
-.email-input:focus-visible,.card a:focus-visible,.card button:focus-visible{outline:3px solid #f4d698;outline-offset:3px}
+.registration-input{width:100%;min-height:3.05rem;border:1px solid #b7c5d6;border-radius:.55rem;padding:.56rem .75rem;color:#12213a;background:#fff;font:inherit}
+.registration-input::placeholder{color:#52627a}
+.registration-input:focus-visible,.card a:focus-visible,.card button:focus-visible{outline:3px solid #f4d698;outline-offset:3px}
 .submit{width:100%;min-height:3.05rem;margin-top:.68rem;background:#f4d698;color:#152942}
 .submit:hover{background:#ffe4a4}
 .submit:disabled{opacity:.76;cursor:progress}
@@ -99,13 +103,37 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 </div>
 <section class="card" id="dang-ky" tabindex="-1" aria-labelledby="dang-ky-title">
   <h2 id="dang-ky-title">Giữ suất miễn phí</h2>
-  <p class="form-intro">Nhập email để nhận đường dẫn xác nhận tham gia 3 buổi Zoom cùng Thầy Triết.</p>
+  <p class="form-intro">Điền thông tin để nhận email xác nhận tham gia 3 buổi Zoom cùng Thầy Triết.</p>
   <form id="dang-ky-brevo" method="post" action="https://2d183b56.sibforms.com/serve/MUIFAC_a5G7rvh83iJDQziCtohfNyzHhbXgKi5C-pu7kts_Z7kl41VzbgEadsnAQ_frm-JR92HwUj-PsdoaOxqQYjojxq4bG2Uq9y_4kJL34qYNw82_MBnmJAtwwAT74nNog9P3BH4l3g7Qss3kkr86NgXEwzBP6aT_XELbuFIPJ2BSJh4Tjp4SQJDWfH0G8zz-ufuMMjix16KWKdQ==">
-    <label class="form-label" for="EMAIL">Email nhận vé tham dự</label>
-    <input class="email-input" id="EMAIL" name="EMAIL" type="email" autocomplete="email" placeholder="vidu@email.com" maxlength="254" required>
+    <div class="registration-fields">
+      <div class="registration-field full">
+        <label class="form-label" for="full-name">Họ và tên</label>
+        <input class="registration-input" id="full-name" name="LASTNAME" type="text" autocomplete="name" placeholder="Ví dụ Nguyễn Minh An" minlength="2" maxlength="200" required>
+      </div>
+      <div class="registration-field">
+        <label class="form-label" for="EMAIL">Email nhận vé Zoom</label>
+        <input class="registration-input" id="EMAIL" name="EMAIL" type="email" autocomplete="email" placeholder="vidu@email.com" maxlength="254" required>
+      </div>
+      <div class="registration-field">
+        <label class="form-label" for="zalo-phone">Số điện thoại Zalo</label>
+        <input class="registration-input" id="zalo-phone" name="SMS" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="22" required>
+      </div>
+      <div class="registration-field full">
+        <label class="form-label" for="role">Vai trò / quy mô doanh nghiệp</label>
+        <select class="registration-input" id="role" name="JOB_TITLE" required>
+          <option value="">Chọn một phương án</option>
+          <option>Chủ doanh nghiệp SME (Dưới 15 nhân sự)</option>
+          <option>Chủ doanh nghiệp SME (15 - 50 nhân sự)</option>
+          <option>Chủ doanh nghiệp SME (Trên 50 nhân sự)</option>
+          <option>Founder Startup / Đang tự vận hành</option>
+          <option>Nhà quản lý / Chuẩn bị khởi nghiệp</option>
+        </select>
+      </div>
+    </div>
     <div class="form-trap" aria-hidden="true">
       <input type="text" name="email_address_check" tabindex="-1" autocomplete="off" value="">
     </div>
+    <input type="hidden" name="SMS__COUNTRY_CODE" value="+84">
     <input type="hidden" name="locale" value="en">
     <button class="button submit" id="gui-dang-ky" type="submit">Giữ suất miễn phí</button>
     <p class="form-error" id="loi-dang-ky" role="alert" hidden></p>
@@ -135,7 +163,7 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 <h2 id="faq-title">Thông tin trước khi đăng ký</h2>
 <details><summary>Có mất học phí không?</summary><p>Không. Chương trình 3 buổi này được tài trợ 100% học phí, không yêu cầu thanh toán khi giữ suất.</p></details>
 <details><summary>Học ở đâu và lúc mấy giờ?</summary><p>Học trực tuyến qua Zoom lúc 19:30 (giờ Việt Nam) vào các tối 08, 09 và 10/01/2027. Sau khi đăng ký, bạn có thể xem hướng dẫn nhận lịch và tham gia nhóm Zalo.</p></details>
-<details id="du-lieu"><summary>Trang sử dụng thông tin của tôi thế nào?</summary><p>Địa chỉ email được gửi trực tiếp đến Brevo để xác minh đăng ký và gửi hướng dẫn tham gia. Trang sử dụng Google Analytics để đo lượt truy cập, lượt bấm mở và phản hồi tiếp nhận biểu mẫu. Địa chỉ email chỉ được gửi đến Brevo.</p></details>
+<details id="du-lieu"><summary>Trang sử dụng thông tin của tôi thế nào?</summary><p>Thông tin đăng ký được gửi trực tiếp đến Brevo để xác minh và gửi hướng dẫn tham gia. Trang sử dụng Google Analytics để đo lượt truy cập, lượt bấm mở và phản hồi tiếp nhận biểu mẫu. Thông tin điền trong biểu mẫu không được gửi trong sự kiện đo lường.</p></details>
 </div></section>
 </main>
 <footer><div class="wrap footer-row"><span>Chuyển Dịch Tư Duy Làm Chủ · Kỷ Nguyên Khai Sáng</span><a href="https://duongminhtriet.com/">Website chính thức của ThS. Dương Minh Triết</a></div></footer>
@@ -148,6 +176,8 @@ document.querySelectorAll('a.button[href="#dang-ky"], #mo-form-brevo').forEach(l
 
 const form=document.getElementById('dang-ky-brevo');
 const email=document.getElementById('EMAIL');
+const phone=document.getElementById('zalo-phone');
+const fullName=document.getElementById('full-name');
 const submit=document.getElementById('gui-dang-ky');
 const error=document.getElementById('loi-dang-ky');
 const confirmation=document.getElementById('xac-minh-email');
@@ -166,7 +196,23 @@ form.addEventListener('submit',async event=>{
   event.preventDefault();
   if(submit.disabled||form.hidden)return;
   error.hidden=true;
+  const normalizedName=fullName.value.trim().replace(/\s+/g,' ');
+  const normalizedPhone=phone.value.replace(/[\s().-]/g,'');
+  if(normalizedName.length<2){
+    error.textContent='Anh/chị vui lòng nhập đầy đủ họ và tên.';
+    error.hidden=false;
+    fullName.focus();
+    return;
+  }
+  if(!/^(?:0|\+84)[35789]\d{8}$/.test(normalizedPhone)){
+    error.textContent='Anh/chị vui lòng nhập số điện thoại Zalo hợp lệ.';
+    error.hidden=false;
+    phone.focus();
+    return;
+  }
   const fields=new FormData(form);
+  fields.set(fullName.name,normalizedName);
+  fields.set(phone.name,normalizedPhone.replace(/^(?:0|\+84)/,''));
   const endpoint=new URL(form.action);
   endpoint.searchParams.set('isAjax','1');
   const request=new AbortController();
