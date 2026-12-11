@@ -55,6 +55,7 @@ input,select{width:100%;font:inherit;font-size:1rem;min-height:2.75rem;padding:.
 input:focus,select:focus{outline:2px solid #346293;outline-offset:1px}
 [aria-invalid="true"]{border-color:#a12827}
 .error{font-size:.82rem;color:#a12827;line-height:1.4;margin:.15rem 0 0}
+#submit-error p{margin:.2rem 0}#submit-error a{font-weight:750;text-decoration:underline}
 .trap{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .submit{width:100%;margin:.75rem 0 .35rem}
 .notice,.muted{color:var(--muted);font-size:.82rem}.notice{margin:0}
@@ -113,7 +114,10 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 </select><p class="error" id="error-role" hidden></p></div>
 </div>
 <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<p class="error" id="submit-error" role="alert" hidden></p>
+<div class="error" id="submit-error" role="alert" hidden>
+  <p>Chưa gửi được đăng ký. Thông tin anh/chị đã nhập vẫn còn để thử lại.</p>
+  <p>Cần giữ chỗ? <a href="mailto:info@duongminhtriet.com?subject=Ho%20tro%20giu%20suat%20Zoom%2008-10%2F01%2F2027">Gửi email cho ban tổ chức</a> và chờ thư xác nhận.</p>
+</div>
 <button class="button submit" type="submit" id="submit-btn" disabled>Giữ suất miễn phí</button>
 <p class="notice">Thông tin đăng ký dùng để xác nhận suất và gửi hướng dẫn. <a href="#du-lieu">Cách trang sử dụng dữ liệu</a>.</p>
 </form>
@@ -183,7 +187,6 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
      done.querySelector('h2').id='signup-success-title';
      done.focus();
    }catch{
-     status.textContent='Chưa gửi được đăng ký. Thông tin bạn đã nhập vẫn còn; vui lòng thử lại.';
      status.hidden=false; btn.disabled=false; btn.textContent='Giữ suất miễn phí';
      return;
    }finally{pending=false;form.removeAttribute('aria-busy');}
