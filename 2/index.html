@@ -46,12 +46,23 @@ h1{font-size:clamp(1.9rem,5.8vw,3.25rem);line-height:1.08;letter-spacing:-.04em;
 .agenda-cta{margin:1rem 0 0}
 @media(max-width:24rem){.speaker,.proof-photo{gap:.55rem;padding:.52rem}.proof-photo img{width:5.8rem}}
 
-.card{min-width:0;padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--stroke);border-radius:.8rem;background:var(--paper);box-shadow:0 6px 25px rgb(23 38 64 / .07);scroll-margin-top:1rem}
-.card h2{font-size:clamp(1.32rem,3vw,1.7rem);letter-spacing:-.025em;line-height:1.18;margin-bottom:.35rem}
-.form-intro{color:var(--muted);font-size:.89rem;margin-bottom:.75rem}
-.brevo-form{display:block;width:100%;height:39rem;border:0;border-radius:.5rem;background:#f4f6fa}
-.form-help{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.75rem 0 0;color:var(--muted);font-size:.85rem}
-@media(max-width:37rem){.brevo-form{height:43rem}}
+.card{min-width:0;padding:clamp(1.25rem,4vw,2.15rem);border:1px solid #263e60;border-radius:1rem;color:#fff;background:radial-gradient(ellipse at 95% 0%,#23496f 0%,transparent 62%),#142c4c;box-shadow:0 16px 36px rgb(23 38 64 / .17);scroll-margin-top:1rem}
+.card h2{font-size:clamp(1.55rem,4.1vw,2.2rem);letter-spacing:-.036em;line-height:1.12;margin:0 0 .52rem}
+.form-intro{color:#e0e9f4;font-size:.96rem;margin:0 0 1.3rem}
+.form-label{display:block;margin-bottom:.36rem;color:#fff;font-size:.91rem;font-weight:750}
+.email-input{width:100%;min-height:3.05rem;border:1px solid #b7c5d6;border-radius:.55rem;padding:.56rem .75rem;color:#12213a;background:#fff;font:inherit}
+.email-input::placeholder{color:#52627a}
+.email-input:focus-visible,.card a:focus-visible,.card button:focus-visible{outline:3px solid #f4d698;outline-offset:3px}
+.submit{width:100%;min-height:3.05rem;margin-top:.68rem;background:#f4d698;color:#152942}
+.submit:hover{background:#ffe4a4}
+.submit:disabled{opacity:.76;cursor:progress}
+.form-error{padding:.67rem .75rem;margin:.8rem 0 0;border-radius:.45rem;background:#fff0ed;color:#741f1e;font-size:.88rem}
+.form-help{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.95rem 0 0;font-size:.84rem}
+.form-help a,.card .text-button{color:#fce6aa}
+.text-button{border:0;background:none;font:inherit;padding:.32rem 0;text-decoration:underline;text-underline-offset:.16em;cursor:pointer}
+.form-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.confirmation h3{font-size:1.38rem;margin:.1rem 0 .44rem}
+.confirmation p{color:#e0e9f4;margin-bottom:.68rem}
 .band{padding:1.75rem 0 2rem;background:#fff;border-bottom:1px solid var(--stroke)}
 .band h2,.faq h2{font-size:1.375rem;letter-spacing:-.025em;margin-bottom:.7rem}
 .agenda{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}
@@ -87,10 +98,27 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 </div>
 </div>
 <section class="card" id="dang-ky" tabindex="-1" aria-labelledby="dang-ky-title">
-<h2 id="dang-ky-title">Giữ suất miễn phí</h2>
-<p class="form-intro">Nhập email bên dưới rồi bấm xác nhận trong thư từ Brevo để hoàn tất đăng ký.</p>
-<iframe class="brevo-form" title="Biểu mẫu đăng ký lớp Zoom của Thầy Triết" src="https://2d183b56.sibforms.com/serve/MUIFAC_a5G7rvh83iJDQziCtohfNyzHhbXgKi5C-pu7kts_Z7kl41VzbgEadsnAQ_frm-JR92HwUj-PsdoaOxqQYjojxq4bG2Uq9y_4kJL34qYNw82_MBnmJAtwwAT74nNog9P3BH4l3g7Qss3kkr86NgXEwzBP6aT_XELbuFIPJ2BSJh4Tjp4SQJDWfH0G8zz-ufuMMjix16KWKdQ=="></iframe>
-<p class="form-help"><a id="mo-form-brevo" href="https://2d183b56.sibforms.com/serve/MUIFAC_a5G7rvh83iJDQziCtohfNyzHhbXgKi5C-pu7kts_Z7kl41VzbgEadsnAQ_frm-JR92HwUj-PsdoaOxqQYjojxq4bG2Uq9y_4kJL34qYNw82_MBnmJAtwwAT74nNog9P3BH4l3g7Qss3kkr86NgXEwzBP6aT_XELbuFIPJ2BSJh4Tjp4SQJDWfH0G8zz-ufuMMjix16KWKdQ==" target="_blank" rel="noopener">Mở biểu mẫu trong tab riêng</a><a href="mailto:info@duongminhtriet.com">Liên hệ ban tổ chức</a></p>
+  <h2 id="dang-ky-title">Giữ suất miễn phí</h2>
+  <p class="form-intro">Nhập email để nhận đường dẫn xác nhận tham gia 3 buổi Zoom cùng Thầy Triết.</p>
+  <form id="dang-ky-brevo" method="post" action="https://2d183b56.sibforms.com/serve/MUIFAC_a5G7rvh83iJDQziCtohfNyzHhbXgKi5C-pu7kts_Z7kl41VzbgEadsnAQ_frm-JR92HwUj-PsdoaOxqQYjojxq4bG2Uq9y_4kJL34qYNw82_MBnmJAtwwAT74nNog9P3BH4l3g7Qss3kkr86NgXEwzBP6aT_XELbuFIPJ2BSJh4Tjp4SQJDWfH0G8zz-ufuMMjix16KWKdQ==">
+    <label class="form-label" for="EMAIL">Email nhận vé tham dự</label>
+    <input class="email-input" id="EMAIL" name="EMAIL" type="email" autocomplete="email" placeholder="vidu@email.com" maxlength="254" required>
+    <div class="form-trap" aria-hidden="true">
+      <input type="text" name="email_address_check" tabindex="-1" autocomplete="off" value="">
+    </div>
+    <input type="hidden" name="locale" value="en">
+    <button class="button submit" id="gui-dang-ky" type="submit">Giữ suất miễn phí</button>
+    <p class="form-error" id="loi-dang-ky" role="alert" hidden></p>
+  </form>
+  <div class="confirmation" id="xac-minh-email" tabindex="-1" hidden>
+    <h3>Kiểm tra email để hoàn tất đăng ký</h3>
+    <p>Mở thư xác minh, rồi bấm nút <strong>Xác nhận email</strong>. Nếu chưa thấy thư, hãy kiểm tra mục Quảng cáo hoặc Thư rác.</p>
+    <button class="text-button" id="doi-email" type="button">Dùng email khác</button>
+  </div>
+  <div class="form-help">
+    <a id="mo-form-brevo" href="https://2d183b56.sibforms.com/serve/MUIFAC_a5G7rvh83iJDQziCtohfNyzHhbXgKi5C-pu7kts_Z7kl41VzbgEadsnAQ_frm-JR92HwUj-PsdoaOxqQYjojxq4bG2Uq9y_4kJL34qYNw82_MBnmJAtwwAT74nNog9P3BH4l3g7Qss3kkr86NgXEwzBP6aT_XELbuFIPJ2BSJh4Tjp4SQJDWfH0G8zz-ufuMMjix16KWKdQ==" target="_blank" rel="noopener">Mở form dự phòng</a>
+    <a href="mailto:info@duongminhtriet.com">Liên hệ ban tổ chức</a>
+  </div>
 </section>
 </div>
 </section>
@@ -107,7 +135,7 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 <h2 id="faq-title">Thông tin trước khi đăng ký</h2>
 <details><summary>Có mất học phí không?</summary><p>Không. Chương trình 3 buổi này được tài trợ 100% học phí, không yêu cầu thanh toán khi giữ suất.</p></details>
 <details><summary>Học ở đâu và lúc mấy giờ?</summary><p>Học trực tuyến qua Zoom lúc 19:30 (giờ Việt Nam) vào các tối 08, 09 và 10/01/2027. Sau khi đăng ký, bạn có thể xem hướng dẫn nhận lịch và tham gia nhóm Zalo.</p></details>
-<details id="du-lieu"><summary>Trang sử dụng thông tin của tôi thế nào?</summary><p>Địa chỉ email được gửi trực tiếp đến Brevo để xác minh đăng ký và gửi hướng dẫn tham gia. Trang sử dụng Google Analytics để đo lượt truy cập và lượt bấm mở biểu mẫu.</p></details>
+<details id="du-lieu"><summary>Trang sử dụng thông tin của tôi thế nào?</summary><p>Địa chỉ email được gửi trực tiếp đến Brevo để xác minh đăng ký và gửi hướng dẫn tham gia. Trang sử dụng Google Analytics để đo lượt truy cập, lượt bấm mở và phản hồi tiếp nhận biểu mẫu. Địa chỉ email chỉ được gửi đến Brevo.</p></details>
 </div></section>
 </main>
 <footer><div class="wrap footer-row"><span>Chuyển Dịch Tư Duy Làm Chủ · Kỷ Nguyên Khai Sáng</span><a href="https://duongminhtriet.com/">Website chính thức của ThS. Dương Minh Triết</a></div></footer>
@@ -116,6 +144,62 @@ document.querySelectorAll('a.button[href="#dang-ky"], #mo-form-brevo').forEach(l
   link.addEventListener('click',()=>{
     gtag('event','giu_suat_click',{landing_variant:'v3',destination:'brevo',cta_position:link.id?'external_form':link.classList.contains('hero-link')?'hero':'schedule'});
   });
+});
+
+const form=document.getElementById('dang-ky-brevo');
+const email=document.getElementById('EMAIL');
+const submit=document.getElementById('gui-dang-ky');
+const error=document.getElementById('loi-dang-ky');
+const confirmation=document.getElementById('xac-minh-email');
+const useAnother=document.getElementById('doi-email');
+
+email.addEventListener('invalid',()=>{
+  if(email.validity.valueMissing)email.setCustomValidity('Vui lòng nhập email để nhận vé tham dự.');
+  else if(email.validity.typeMismatch)email.setCustomValidity('Anh/chị vui lòng nhập đúng địa chỉ email.');
+});
+email.addEventListener('input',()=>{
+  email.setCustomValidity('');
+  error.hidden=true;
+});
+
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(submit.disabled||form.hidden)return;
+  error.hidden=true;
+  const fields=new FormData(form);
+  const endpoint=new URL(form.action);
+  endpoint.searchParams.set('isAjax','1');
+  const request=new AbortController();
+  const timer=setTimeout(()=>request.abort(),18000);
+  submit.disabled=true;
+  submit.textContent='Đang gửi…';
+  form.setAttribute('aria-busy','true');
+  try{
+    const response=await fetch(endpoint,{method:'POST',body:fields,signal:request.signal});
+    const result=await response.json();
+    if(!response.ok||result.success!==true)throw new Error('Brevo chưa tiếp nhận biểu mẫu');
+  }catch{
+    error.textContent='Chưa nhận được phản hồi xác nhận. Anh/chị có thể thử lại hoặc dùng form dự phòng.';
+    error.hidden=false;
+    return;
+  }finally{
+    clearTimeout(timer);
+    submit.disabled=false;
+    submit.textContent='Giữ suất miễn phí';
+    form.removeAttribute('aria-busy');
+  }
+  form.hidden=true;
+  confirmation.hidden=false;
+  confirmation.focus();
+  gtag('event','gui_form_brevo',{landing_variant:'v3',destination:'brevo'});
+});
+
+useAnother.addEventListener('click',()=>{
+  form.reset();
+  email.setCustomValidity('');
+  confirmation.hidden=true;
+  form.hidden=false;
+  email.focus();
 });
 </script>
 </body>
