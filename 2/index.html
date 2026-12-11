@@ -136,7 +136,10 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
     <input type="hidden" name="SMS__COUNTRY_CODE" value="+84">
     <input type="hidden" name="locale" value="en">
     <button class="button submit" id="gui-dang-ky" type="submit">Giữ suất miễn phí</button>
-    <p class="form-error" id="loi-dang-ky" role="alert" hidden></p>
+    <div id="ho-tro-gui-lai" hidden>
+      <p class="form-error" id="loi-dang-ky" role="alert"></p>
+      <button class="text-button" id="gui-truc-tiep" type="submit">Gửi trực tiếp qua Brevo</button>
+    </div>
   </form>
   <div class="confirmation" id="xac-minh-email" tabindex="-1" hidden>
     <h3>Kiểm tra email để hoàn tất đăng ký</h3>
@@ -180,6 +183,8 @@ const phone=document.getElementById('zalo-phone');
 const fullName=document.getElementById('full-name');
 const submit=document.getElementById('gui-dang-ky');
 const error=document.getElementById('loi-dang-ky');
+const retry=document.getElementById('ho-tro-gui-lai');
+const direct=document.getElementById('gui-truc-tiep');
 const confirmation=document.getElementById('xac-minh-email');
 const useAnother=document.getElementById('doi-email');
 
@@ -189,30 +194,43 @@ email.addEventListener('invalid',()=>{
 });
 email.addEventListener('input',()=>{
   email.setCustomValidity('');
-  error.hidden=true;
+  retry.hidden=true;
+});
+
+function showError(message,allowDirect=false){
+  error.textContent=message;
+  direct.hidden=!allowDirect;
+  retry.hidden=false;
+}
+
+form.addEventListener('formdata',event=>{
+  event.formData.set(fullName.name,fullName.value.trim().replace(/\s+/g,' '));
+  event.formData.set(phone.name,phone.value.replace(/[\s().-]/g,'').replace(/^(?:0|\+84)/,''));
 });
 
 form.addEventListener('submit',async event=>{
-  event.preventDefault();
-  if(submit.disabled||form.hidden)return;
-  error.hidden=true;
+  if(submit.disabled||form.hidden){
+    event.preventDefault();
+    return;
+  }
+  retry.hidden=true;
   const normalizedName=fullName.value.trim().replace(/\s+/g,' ');
   const normalizedPhone=phone.value.replace(/[\s().-]/g,'');
   if(normalizedName.length<2){
-    error.textContent='Anh/chị vui lòng nhập đầy đủ họ và tên.';
-    error.hidden=false;
+    event.preventDefault();
+    showError('Anh/chị vui lòng nhập đầy đủ họ và tên.');
     fullName.focus();
     return;
   }
   if(!/^(?:0|\+84)[35789]\d{8}$/.test(normalizedPhone)){
-    error.textContent='Anh/chị vui lòng nhập số điện thoại Zalo hợp lệ.';
-    error.hidden=false;
+    event.preventDefault();
+    showError('Anh/chị vui lòng nhập số điện thoại Zalo hợp lệ.');
     phone.focus();
     return;
   }
+  if(event.submitter===direct)return;
+  event.preventDefault();
   const fields=new FormData(form);
-  fields.set(fullName.name,normalizedName);
-  fields.set(phone.name,normalizedPhone.replace(/^(?:0|\+84)/,''));
   const endpoint=new URL(form.action);
   endpoint.searchParams.set('isAjax','1');
   const request=new AbortController();
@@ -223,10 +241,21 @@ form.addEventListener('submit',async event=>{
   try{
     const response=await fetch(endpoint,{method:'POST',body:fields,signal:request.signal});
     const result=await response.json();
-    if(!response.ok||result.success!==true)throw new Error('Brevo chưa tiếp nhận biểu mẫu');
+    if(result?.success===false){
+      const invalid=result.errors||{};
+      const field=invalid.EMAIL?email:invalid.SMS?phone:invalid.LASTNAME?fullName:null;
+      const serverMessage=typeof result.message==='string'?result.message.trim():'';
+      const message=field===email?'Brevo yêu cầu kiểm tra lại địa chỉ email.':
+        field===phone?'Brevo yêu cầu kiểm tra lại số điện thoại Zalo.':
+        field===fullName?'Brevo yêu cầu kiểm tra lại họ và tên.':
+        serverMessage.slice(0,220)||'Brevo chưa tiếp nhận đăng ký. Anh/chị vui lòng kiểm tra thông tin rồi thử lại.';
+      showError(message,!field);
+      if(field)field.focus();
+      return;
+    }
+    if(!response.ok||result?.success!==true)throw new Error('Không đọc được xác nhận từ Brevo');
   }catch{
-    error.textContent='Chưa nhận được phản hồi xác nhận. Anh/chị có thể thử lại hoặc dùng form dự phòng.';
-    error.hidden=false;
+    showError('Trang chưa đọc được phản hồi của Brevo. Anh/chị kiểm tra hộp thư trước. Nếu chưa có thư xác minh, hãy bấm nút bên dưới để gửi trực tiếp.',true);
     return;
   }finally{
     clearTimeout(timer);
@@ -242,6 +271,7 @@ form.addEventListener('submit',async event=>{
 
 useAnother.addEventListener('click',()=>{
   form.reset();
+  retry.hidden=true;
   email.setCustomValidity('');
   confirmation.hidden=true;
   form.hidden=false;
