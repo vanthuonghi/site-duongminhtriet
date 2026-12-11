@@ -22,7 +22,21 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-DF1RMQH9NE', { anonymize_ip: true });
+  const landingUrl = new URL(location.pathname, location.origin);
+  const incomingParams = new URLSearchParams(location.search);
+  const campaignParams = {};
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term',
+                     'gclid', 'gbraid', 'wbraid', 'dclid']) {
+      const value = incomingParams.get(key);
+      if (!value || value.length > 150) continue;
+      const valid = key.startsWith('utm_')
+          ? /^[\p{L}\p{N} _.-]+$/u.test(value)
+          : /^[A-Za-z0-9_-]+$/.test(value);
+      if (!valid) continue;
+      landingUrl.searchParams.set(key, value);
+      if (key.startsWith('utm_')) campaignParams[key] = value;
+  }
+  gtag('config', 'G-DF1RMQH9NE', { anonymize_ip: true, page_location: landingUrl.href });
 </script>
 <style id="lp-fix">
   #thap-svg text, svg#thap-svg text { font-size: 10.2px !important; }
@@ -163,7 +177,7 @@
                 <a href="#lo-trinh">Lộ trình</a>
                 <a href="#lich-ba-buoi">Lịch học</a>
             </nav>
-            <a href="#dang-ky" class="v2-site-header__cta btn-gold-gradient">Giữ suất miễn phí</a>
+            <a href="#dang-ky" data-enroll-cta="header" class="v2-site-header__cta btn-gold-gradient">Giữ suất miễn phí</a>
         </div>
     </header>
 
@@ -177,7 +191,7 @@
                     <span>08–10/01/2027</span>
                     <span><time datetime="19:30">19:30</time> mỗi tối, giờ Việt Nam</span>
                 </div>
-                <a href="#dang-ky" class="hero-v2__enroll">Giữ suất miễn phí</a>
+                <a href="#dang-ky" data-enroll-cta="hero" class="hero-v2__enroll">Giữ suất miễn phí</a>
                 <p class="hero-v2__proof">Chương trình Chuyển Dịch Tư Duy Làm Chủ cùng <a href="#dien-gia">ThS. Dương Minh Triết</a>.</p>
             </div>
             <figure class="hero-v2__visual">
@@ -489,7 +503,7 @@
                         </div>
                     </div>
                     <div class="mt-8 pt-4 border-t border-gold-500/25 text-center">
-                        <a href="#dang-ky" class="inline-block w-full py-3 rounded-xl btn-gold-gradient text-navy-950 text-xs font-extrabold uppercase tracking-wider">
+                        <a href="#dang-ky" data-enroll-cta="noi_dung" class="inline-block w-full py-3 rounded-xl btn-gold-gradient text-navy-950 text-xs font-extrabold uppercase tracking-wider">
                             Nâng Cấp Lên Tư Duy Leader Ngay
                         </a>
                     </div>
@@ -1034,7 +1048,7 @@
                             </div>
 
                             <!-- Nút Submit -->
-                            <button type="submit" id="submit-btn"
+                            <button type="submit" id="submit-btn" data-enroll-cta="form"
                                 class="w-full btn-gold-gradient text-navy-950 font-extrabold text-base py-4 px-6 rounded-2xl shadow-gold-lg flex items-center justify-center gap-2.5 cursor-pointer">
                                 <span>Giữ suất miễn phí</span>
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -1052,7 +1066,7 @@
                     </div>
 
                     <!-- Thông báo Xác Nhận Đăng Ký Thành Công (Ẩn mặc định) -->
-                    <div id="success-message" class="hidden text-center py-8">
+                    <div id="success-message" class="hidden text-center py-8" role="status">
                         <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-6 shadow-md">
                             <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -1069,7 +1083,7 @@
                             Thư xác nhận và lịch 3 buổi đang được gửi tới email anh/chị vừa điền — nếu sau 5 phút chưa thấy, anh/chị kiểm thêm mục <em>Quảng cáo</em> và <em>Spam</em>.
                         </p>
                         <p class="text-navy-900 font-bold text-sm mb-6">
-                            Tự chuyển sang trang hướng dẫn vào nhóm Zalo sau <span id="cd-zalo" class="text-gold-600">10</span> giây…
+                            Đang mở trang cảm ơn và hướng dẫn vào nhóm Zalo…
                         </p>
 
                         <div class="bg-ivory border border-slate-200 rounded-2xl p-5 max-w-md mx-auto text-left mb-6">
@@ -1080,8 +1094,8 @@
                             </ol>
                         </div>
 
-                        <a href="https://zalo.me/g/kdoss7wklp400h0sfxjz" class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-gold transition-colors mb-5">
-                            VÀO NHÓM ZALO NGAY
+                        <a href="/1/cam-on/" class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-gold transition-colors mb-5">
+                            MỞ TRANG CẢM ƠN
                         </a>
                         <div>
                             <button type="button" id="reset-form-btn" class="text-sm font-semibold text-navy-800 hover:text-gold-600 underline">
@@ -1153,7 +1167,7 @@
 
 
     <div class="mobile-cta fixed bottom-0 inset-x-0 z-50 p-3 bg-navy-950/95 backdrop-blur-lg border-t border-white/10">
-        <a href="#dang-ky" class="btn-gold-gradient w-full rounded-xl py-3.5 px-5 text-center text-navy-950 font-extrabold text-sm shadow-gold flex items-center justify-center gap-2">
+        <a href="#dang-ky" data-enroll-cta="mobile_bar" class="btn-gold-gradient w-full rounded-xl py-3.5 px-5 text-center text-navy-950 font-extrabold text-sm shadow-gold flex items-center justify-center gap-2">
             <span>GIỮ SUẤT THAM DỰ MIỄN PHÍ</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </a>
@@ -1264,6 +1278,22 @@
             const formContainer = document.getElementById('form-container');
             const successMessage = document.getElementById('success-message');
             const resetFormBtn = document.getElementById('reset-form-btn');
+            let thankYouTimer;
+
+            const eventContext = {
+                ...campaignParams,
+                landing_variant: 'v2',
+                page_location: landingUrl.href
+            };
+            document.querySelectorAll('[data-enroll-cta]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    gtag('event', 'giu_suat_click', {
+                        ...eventContext,
+                        cta_position: button.dataset.enrollCta,
+                        send_to: 'G-DF1RMQH9NE'
+                    });
+                });
+            });
 
             if (form) {
                 form.addEventListener('submit', (e) => {
@@ -1321,8 +1351,10 @@
 
                     if (!isValid) return;
 
-                    // Hiển thị trạng thái đang gửi
                     const submitBtn = document.getElementById('submit-btn');
+                    if (submitBtn.disabled) return;
+                    const previousError = document.getElementById('lp-loi');
+                    if (previousError) previousError.remove();
                     submitBtn.disabled = true;
                     submitBtn.innerHTML = '<span>ĐANG XÁC NHẬN VÉ MIỄN PHÍ...</span>';
 
@@ -1334,32 +1366,31 @@
                             dien_thoai: phone.value.trim(), vai_tro: role.value,
                             website: (document.querySelector('input[name=\"website\"]') || {}).value || ''
                         })
-                    }).then(r => r.json().catch(() => ({ ok: false }))).then(kq => {
-                        if (!kq.ok) throw new Error(kq.loi || 'loi');
+                    }).then(r => {
+                        if (!r.ok) throw new Error('Đăng ký chưa được tiếp nhận');
+                        return r.json();
+                    }).then(kq => {
+                        if (kq.ok !== true) throw new Error('Đăng ký chưa được tiếp nhận');
                         document.getElementById('confirmed-name').textContent = fullName.value.trim();
                         document.getElementById('confirmed-phone').textContent = phone.value.trim();
                         formContainer.classList.add('hidden');
                         successMessage.classList.remove('hidden');
                         successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        // ghi nhận chuyển đổi trong GA4 (form_submit của GA4 bắt mọi form, không riêng form này)
-                        if (typeof gtag === 'function') {
-                            gtag('event', 'dang_ky_thanh_cong', {
-                                landing_variant: 'v2',
-                                vai_tro: role.value || 'khong_ro',
-                                page_location: location.href
-                            });
-                        }
-                        // 10 giây sau chuyển sang trang hướng dẫn vào nhóm Zalo
-                        let conLai = 10;
-                        window.__demZalo = setInterval(() => {
-                            conLai -= 1;
-                            const o = document.getElementById('cd-zalo');
-                            if (o) o.textContent = conLai > 0 ? conLai : 0;
-                            if (conLai <= 0) {
-                                clearInterval(window.__demZalo);
-                                window.location.href = '/zalo/';
-                            }
-                        }, 1000);
+                        // Chỉ ghi đăng ký sau khi hệ thống tiếp nhận. Giữ điều hướng nếu Google tag bị chặn.
+                        const openThankYou = () => {
+                            if (!thankYouTimer) return;
+                            clearTimeout(thankYouTimer);
+                            thankYouTimer = null;
+                            window.location.assign('/1/cam-on/');
+                        };
+                        thankYouTimer = setTimeout(openThankYou, 1300);
+                        gtag('event', 'dang_ky_thanh_cong', {
+                            ...eventContext,
+                            vai_tro: role.value,
+                            send_to: 'G-DF1RMQH9NE',
+                            event_callback: openThankYou,
+                            event_timeout: 1200
+                        });
                     }).catch(() => {
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = '<span>HOÀN TẤT ĐĂNG KÝ MIỄN PHÍ</span>';
@@ -1373,7 +1404,8 @@
 
             if (resetFormBtn) {
                 resetFormBtn.addEventListener('click', () => {
-                    if (window.__demZalo) { clearInterval(window.__demZalo); window.__demZalo = null; }
+                    clearTimeout(thankYouTimer);
+                    thankYouTimer = null;
                     form.reset();
                     const submitBtn = document.getElementById('submit-btn');
                     submitBtn.disabled = false;
