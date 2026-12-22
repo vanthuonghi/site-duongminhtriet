@@ -79,7 +79,8 @@
   </div>
 
   <a class="zalo" id="nut-zalo" href="https://zalo.me/g/kdoss7wklp400h0sfxjz">VÀO NHÓM ZALO NGAY</a>
-  <p class="note">Trang sẽ tự mở nhóm Zalo sau <strong id="dem">8</strong> giây. Không tự mở? Anh/chị bấm nút trên.</p>
+  <a class="zalo" id="nut-lich" style="background:#fff;color:#142238;border:2px solid #142238;margin-top:.9rem" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Chuy%E1%BB%83n+D%E1%BB%8Bch+T%C6%B0+Duy+L%C3%A0m+Ch%E1%BB%A7+(Bu%E1%BB%95i+1)&dates=20270108T123000Z/20270108T143000Z&details=3+bu%E1%BB%95i+Zoom+mi%E1%BB%85n+ph%C3%AD+c%C3%B9ng+ThS.+D%C6%B0%C6%A1ng+Minh+Tri%E1%BA%BFt+(08-10%2F01%2F2027%2C+19%3A30-21%3A30).+Nh%C3%B3m+Zalo:+https%3A%2F%2Fzalo.me%2Fg%2Fkdoss7wklp400h0sfxjz" target="_blank" rel="noopener">Thêm lịch buổi 1 vào Google Calendar</a>
+  <p class="note">Anh/chị bấm nút Zalo ở trên để vào nhóm nhận link phòng học.</p>
 
   <div class="foot">
     Nếu không thấy email và không vào được nhóm, anh/chị trả lời thư xác nhận — thầy gửi lại link.
@@ -88,16 +89,15 @@
 </div>
 
 <script>
-  var giay = 8;
-  var el = document.getElementById('dem');
-  var hen = setInterval(function () {
-    giay -= 1;
-    if (el) el.textContent = giay > 0 ? giay : 0;
-    if (giay <= 0) {
-      clearInterval(hen);
-      window.location.href = 'https://zalo.me/g/kdoss7wklp400h0sfxjz';
-    }
-  }, 1000);
+  // Không tự chuyển hướng: trình duyệt di động hay chặn, và khách cần thời gian đọc hướng dẫn tìm thư.
+  var nutZalo = document.getElementById('nut-zalo');
+  if (nutZalo) nutZalo.addEventListener('click', function () {
+    if (typeof gtag === 'function') gtag('event', 'zalo_join_click', { cohort_id: '2027-01' });
+  });
+  var nutLich = document.getElementById('nut-lich');
+  if (nutLich) nutLich.addEventListener('click', function () {
+    if (typeof gtag === 'function') gtag('event', 'add_to_calendar', { cohort_id: '2027-01' });
+  });
 </script>
 </body>
 </html>
