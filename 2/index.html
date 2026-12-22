@@ -6,6 +6,7 @@
 <title>3 buổi Zoom miễn phí cho chủ doanh nghiệp | Dương Minh Triết</title>
 <meta name="description" content="Cùng ThS. Dương Minh Triết nhận diện điểm nghẽn dòng tiền, nhân sự và vận hành trong 3 buổi Zoom miễn phí, 19:30 tối 08–10/01/2027.">
 <meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://site.duongminhtriet.com/2/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="3 buổi Zoom miễn phí cho chủ doanh nghiệp">
 <meta property="og:description" content="Nhìn rõ điểm nghẽn dòng tiền, nhân sự và vận hành cùng ThS. Dương Minh Triết. 08–10/01/2027, lúc 19:30 (giờ Việt Nam).">
@@ -81,6 +82,17 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
 </style>
 </head>
 <body data-landing-variant="v3">
+<script>
+(function captureAttribution(){
+  var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'];
+  var params=new URLSearchParams(window.location.search);
+  var saved={};try{saved=JSON.parse(sessionStorage.getItem('mt_attr')||'{}')||{};}catch(e){saved={};}
+  keys.forEach(function(k){var v=params.get(k);if(v)saved[k]=v.slice(0,200);});
+  if(!saved.landing_path)saved.landing_path=window.location.pathname;
+  sessionStorage.setItem('mt_attr',JSON.stringify(saved));
+  window.mtAttr=saved;
+})();
+</script>
 <a href="#dang-ky" class="skip">Đến biểu mẫu đăng ký</a>
 <header><div class="wrap bar"><span class="brand">KỶ NGUYÊN KHAI SÁNG</span><a href="#lich-hoc">Xem lịch 3 buổi</a></div></header>
 <main>
@@ -148,6 +160,7 @@ footer{background:#101d33;color:#e5e9f0;padding:1rem 0;font-size:.85rem}footer a
     <p>Thông tin đã được ghi nhận. Trang sẽ tự chuyển sang bước tiếp theo sau <strong id="dem-nguoc">10</strong> giây — hoặc bấm nút bên dưới để vào ngay.</p>
     <p class="form-intro" style="margin-top:6px">Bước tiếp theo: kiểm tra email (cả mục Quảng cáo/Thư rác) và vào nhóm Zalo để nhận lịch 3 buổi.</p>
     <p><a class="button" id="vao-zalo" href="/zalo/">Vào nhóm Zalo ngay</a></p>
+    <p><a class="button" id="nhan-qua" href="/qua-tang/">Nhận bộ quà tặng ngay (không cần chờ email)</a></p>
     <button class="text-button" id="doi-email" type="button">Dùng email khác</button>
   </div>
   <div class="form-help">
@@ -223,12 +236,20 @@ form.addEventListener('submit',async event=>{
 
   submit.disabled=true;submit.textContent='Đang gửi…';form.setAttribute('aria-busy','true');
   try{
-    const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ten:hoTen,email:email.value.trim(),dien_thoai:soDienThoai,vai_tro:role.value})});
+    const aNguon=window.mtAttr||{};
+    const variant=document.body.dataset.landingVariant||'v3';
+    const payload={
+      ten:hoTen,email:email.value.trim(),dien_thoai:soDienThoai,vai_tro:role.value,
+      source_door:'zoom_truc_tiep',pain_point:'',team_size:'',
+      utm_source:aNguon.utm_source||'',utm_medium:aNguon.utm_medium||'',utm_campaign:aNguon.utm_campaign||'',
+      utm_content:aNguon.utm_content||'',utm_term:aNguon.utm_term||'',gclid:aNguon.gclid||'',fbclid:aNguon.fbclid||'',
+      landing_variant:variant,cohort_id:'2027-01'
+    };
+    const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const ketQua=await response.json().catch(()=>({}));
     if(!response.ok||ketQua.ok!==true)throw new Error('chưa nhận');
     form.hidden=true;confirmation.hidden=false;confirmation.focus();
-    gtag('event','dang_ky_thanh_cong',{landing_variant:'v2',destination:'brevo'});
+    gtag('event','dang_ky_thanh_cong',{landing_variant:(document.body.dataset.landingVariant||'v3'),source_door:'zoom_truc_tiep',destination:'brevo'});
     let conLai=10;const dem=document.getElementById('dem-nguoc');
     if(dem)dem.textContent=conLai;
     hen=setInterval(()=>{conLai-=1;if(dem)dem.textContent=Math.max(conLai,0);

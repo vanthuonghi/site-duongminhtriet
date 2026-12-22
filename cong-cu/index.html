@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ công cụ 1 trang: Phiếu giao việc &amp; Tính chi phí nhân sự nghỉ việc</title>
+<meta name="description" content="Công cụ miễn phí cho chủ doanh nghiệp: tự ước tính chi phí khi nhân sự nghỉ việc và nhận mẫu Phiếu giao việc 6 dòng dùng ngay.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://site.duongminhtriet.com/cong-cu/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DF1RMQH9NE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DF1RMQH9NE', { anonymize_ip: true });
+(function(){
+  const p = new URLSearchParams(location.search);
+  const s = JSON.parse(sessionStorage.getItem('mt_attr') || '{}');
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(k=>{
+    const v = p.get(k); if (v) s[k] = v.slice(0,200);
+  });
+  sessionStorage.setItem('mt_attr', JSON.stringify(s));
+  window.mtAttr = s;
+})();
+</script>
+<style>
+:root{--ink:#0F172A;--muted:#475569;--navy:#10233F;--teal:#0D6E6E;--gold:#E8C675;--bg:#F6F8FA;--paper:#fff;--stroke:#D6DEE8;--max:62rem}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+.bar{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:13.5px;letter-spacing:.04em}
+header a{color:var(--gold);font-size:13.5px;font-weight:600;text-decoration:none}
+main{max-width:var(--max);margin:0 auto;padding:28px 18px 64px}
+.tag{display:inline-block;background:#E6F4F4;color:#095252;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px;margin-bottom:10px}
+h1{font-size:clamp(26px,4.4vw,38px);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 24px}
+.grid{display:grid;gap:22px}
+@media(min-width:800px){.grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.panel{background:var(--paper);border:1px solid var(--stroke);border-radius:14px;padding:24px}
+.panel h2{font-size:20px;margin:0 0 12px}
+.field{margin-bottom:14px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px;color:#1E293B}
+input,select{width:100%;min-height:44px;padding:9px 12px;border:1px solid #94A3B8;border-radius:8px;font:inherit;font-size:15px}
+.result-num{background:#F0F9F9;border:1.5px solid var(--teal);border-radius:10px;padding:16px;margin-top:10px}
+.result-num .lbl{font-size:13px;color:#095252;font-weight:600}
+.result-num .big{font-size:30px;font-weight:800;color:var(--navy);line-height:1.2;margin-top:4px}
+.result-num .sub{font-size:13px;color:var(--muted);margin-top:6px}
+.sheet{margin-top:18px;border-top:2px solid var(--navy);padding-top:14px}
+.sheet ol{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+.sheet li{margin-bottom:6px}
+.lead-card{background:var(--navy);color:#fff;border-radius:14px;padding:24px}
+.lead-card h2{margin:0 0 8px;font-size:21px}
+.lead-card p{color:#CBD5E1;font-size:14.5px;margin:0 0 14px}
+.lead-card label{color:#F1F5F9}
+.btn{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--gold);color:#142238;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;margin-top:8px}
+.btn:hover{background:#F3D68C}
+.err{background:#FEE2E2;color:#7F1D1D;padding:10px 12px;border-radius:8px;font-size:13.5px;margin-top:10px;display:none}
+.done{display:none;background:#0F2C2C;border:1px solid #2C7A7B;border-radius:10px;padding:16px;margin-top:12px;color:#E6FFFA}
+.done a{display:inline-block;background:var(--gold);color:#142238;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:8px;margin-top:10px}
+.print-btn{margin-top:12px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);padding:9px 14px;border-radius:8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+@media print{header,.lead-card,.print-btn{display:none!important}body{background:#fff}.grid{display:block}}
+</style>
+</head>
+<body data-landing-variant="cong_cu_v1">
+<header><div class="bar"><span class="brand">MINH TRIẾT GROUP · BỘ CÔNG CỤ QUẢN TRỊ 1 TRANG</span><a href="/2/">Lịch 3 buổi Zoom</a></div></header>
+<main>
+  <span class="tag">CÔNG CỤ THỰC CHIẾN · DÙNG NGAY</span>
+  <h1>Ước tính chi phí mỗi lần nhân sự nghỉ việc &amp; Phiếu giao việc 6 dòng</h1>
+  <p class="lede">Nhập 3 con số của doanh nghiệp bạn để thấy ngay phần chi phí ẩn ít chủ DN cộng lại, đồng thời nhận bản đầy đủ mẫu Phiếu giao việc 6 dòng và vé tham dự 3 buổi Zoom miễn phí.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>1. Tự tính chi phí ẩn khi nhân sự nghỉ việc</h2>
+      <div class="field">
+        <label for="luong">Mức lương tháng trung bình (triệu đồng/người)</label>
+        <input id="luong" type="number" min="5" max="200" step="1" value="15">
+      </div>
+      <div class="field">
+        <label for="nghi">Số nhân sự nghỉ việc trong 12 tháng qua</label>
+        <input id="nghi" type="number" min="1" max="100" step="1" value="4">
+      </div>
+      <div class="field">
+        <label for="thang">Số tháng để người mới đạt 100% năng suất</label>
+        <select id="thang">
+          <option value="2">2 tháng (vị trí phổ thông)</option>
+          <option value="3" selected>3 tháng (vị trí chuyên môn/sales)</option>
+          <option value="5">5 tháng (trưởng nhóm/chủ chốt)</option>
+        </select>
+      </div>
+      <div class="result-num">
+        <div class="lbl">Ước tính chi phí ẩn trong 12 tháng</div>
+        <div class="big" id="total-cost">135 triệu đ</div>
+        <div class="sub">Công thức ước lượng thận trọng: <code>Số người nghỉ × Lương × (0,5 tháng tuyển + 0,5 × số tháng đào tạo + 0,25 thất thoát bàn giao)</code>. Chỉ mang tính tham khảo quản trị.</div>
+      </div>
+
+      <div class="sheet">
+        <h2>2. Xem trước: Phiếu giao việc 6 dòng</h2>
+        <ol>
+          <li><strong>Đầu việc cụ thể:</strong> mô tả ngắn trong 1 câu.</li>
+          <li><strong>Người chịu trách nhiệm duy nhất:</strong> 1 tên (không giao chung).</li>
+          <li><strong>Kết quả đầu ra đạt chuẩn:</strong> thế nào được coi là “xong”.</li>
+          <li><strong>Mốc báo cáo giữa kỳ:</strong> kiểm tra trước hạn chót.</li>
+          <li><strong>Ngưỡng tự quyết:</strong> việc nào được tự làm, việc nào phải hỏi chủ.</li>
+          <li><strong>Ngày bàn giao &amp; nguồn lực kèm theo.</strong></li>
+        </ol>
+        <button class="print-btn" type="button" onclick="window.print()">In nhanh trang này</button>
+      </div>
+    </section>
+
+    <aside class="lead-card">
+      <h2>Nhận file mẫu chỉnh sửa được + Suất 3 buổi Zoom</h2>
+      <p>Gồm bản mẫu Phiếu giao việc 6 dòng, checklist bàn giao chống hụt nhịp và suất miễn phí tham dự 3 buổi tối 08–10/01/2027 cùng ThS. Dương Minh Triết.</p>
+      <form id="tool-form">
+        <div class="field">
+          <label for="ten">Họ và tên</label>
+          <input id="ten" type="text" required minlength="2" placeholder="Nguyễn Minh An">
+        </div>
+        <div class="field">
+          <label for="email">Email nhận bộ công cụ</label>
+          <input id="email" type="email" required placeholder="ban@doanhnghiep.vn">
+        </div>
+        <div class="field">
+          <label for="sdt">Số điện thoại Zalo</label>
+          <input id="sdt" type="tel" required inputmode="tel" placeholder="09xx xxx xxx">
+        </div>
+        <div class="field">
+          <label for="role">Quy mô đội ngũ hiện tại</label>
+          <select id="role" required>
+            <option value="">Chọn quy mô</option>
+            <option value="Founder Startup / Dưới 5 nhân sự">Dưới 5 nhân sự</option>
+            <option value="Chủ doanh nghiệp SME (5 - 15 nhân sự)">5 - 15 nhân sự</option>
+            <option value="Chủ doanh nghiệp SME (15 - 50 nhân sự)">15 - 50 nhân sự</option>
+            <option value="Chủ doanh nghiệp SME (Trên 50 nhân sự)">Trên 50 nhân sự</option>
+          </select>
+        </div>
+        <input type="text" name="hp_check" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
+        <button class="btn" id="btn-send" type="submit">Gửi bộ công cụ cho tôi</button>
+        <div class="err" id="err"></div>
+      </form>
+      <div class="done" id="done">
+        <strong>Đã gửi yêu cầu thành công!</strong><br>
+        Vui lòng kiểm tra email và tham gia nhóm Zalo để nhận lịch 3 buổi Zoom (08–10/01/2027, 19:30).
+        <div><a href="/zalo/">Vào nhóm Zalo ngay →</a></div>
+        <div><a id="nut-qua-tang" href="/qua-tang/?pain=cong_cu">Nhận bộ quà tặng ngay, không cần chờ email →</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+const luong = document.getElementById('luong');
+const nghi = document.getElementById('nghi');
+const thang = document.getElementById('thang');
+const totalEl = document.getElementById('total-cost');
+
+function calc() {
+  const l = Math.max(0, Number(luong.value) || 0);
+  const n = Math.max(0, Number(nghi.value) || 0);
+  const t = Math.max(0, Number(thang.value) || 0);
+  const cost = Math.round(n * l * (0.5 + 0.5 * t + 0.25));
+  totalEl.textContent = cost.toLocaleString('vi-VN') + ' triệu đ';
+}
+[luong, nghi, thang].forEach(el => el.addEventListener('input', calc));
+calc();
+
+document.getElementById('tool-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('err');
+  err.style.display = 'none';
+  if (e.target.querySelector('[name="hp_check"]').value) return;
+
+  const ten = document.getElementById('ten').value.trim().replace(/\s+/g,' ');
+  const email = document.getElementById('email').value.trim();
+  const sdt = document.getElementById('sdt').value.replace(/[\s().-]/g,'');
+  const vaiTro = document.getElementById('role').value;
+  if (ten.length < 2) { err.textContent = 'Vui lòng nhập đầy đủ họ và tên.'; err.style.display='block'; return; }
+  if (!/^(?:0|\+84)[35789]\d{8}$/.test(sdt)) { err.textContent = 'Vui lòng nhập số điện thoại Zalo hợp lệ.'; err.style.display='block'; return; }
+
+  const btn = document.getElementById('btn-send');
+  btn.disabled = true; btn.textContent = 'Đang gửi…';
+  const attr = window.mtAttr || {};
+  try {
+    const res = await fetch('https://duongminhtriet.com/wp-json/mt/v1/lead', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        ten, email, dien_thoai: sdt, vai_tro: vaiTro,
+        source_door: 'cong_cu',
+        pain_point: 'nhan_su',
+        landing_variant: 'cong_cu_v1',
+        utm_source: attr.utm_source || '',
+        utm_medium: attr.utm_medium || '',
+        utm_campaign: attr.utm_campaign || '',
+        utm_content: attr.utm_content || '',
+        gclid: attr.gclid || '',
+        fbclid: attr.fbclid || ''
+      })
+    });
+    const d = await res.json().catch(()=>({}));
+    if (!res.ok || d.ok !== true) throw new Error('fail');
+    e.target.style.display = 'none';
+    document.getElementById('done').style.display = 'block';
+    gtag('event', 'dang_ky_thanh_cong', {
+      landing_variant: 'cong_cu_v1',
+      source_door: 'cong_cu'
+    });
+  } catch(_) {
+    err.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại.';
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Gửi bộ công cụ cho tôi';
+  }
+});
+</script>
+</body>
+</html>
