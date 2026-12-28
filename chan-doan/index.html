@@ -3,363 +3,1038 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bài chẩn đoán 3 phút: Doanh nghiệp đang kẹt ở đâu? | Dương Minh Triết</title>
-<meta name="description" content="Trả lời 6 câu ngắn để nhận diện điểm nghẽn chính đang kéo lùi doanh nghiệp của bạn: ôm việc, đội ngũ phụ thuộc, dòng tiền căng hay mô thức lặp lại.">
-<meta name="robots" content="noindex, follow">
+<title>Tự chẩn đoán 3 phút: điểm nghẽn khiến bạn giỏi vẫn kẹt quy mô | ThS. Dương Minh Triết</title>
+<meta name="description" content="Bài tự chẩn đoán 6 câu giúp chủ doanh nghiệp thấy ngay đang kẹt ở giao việc, nhân sự chủ chốt hay tư duy người chủ — kèm 3 việc nên làm trong 7 ngày và suất 3 buổi Zoom miễn phí 08–10/01/2027.">
 <link rel="canonical" href="https://site.duongminhtriet.com/chan-doan/">
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="Tự chẩn đoán 3 phút: điểm nghẽn khiến bạn giỏi vẫn kẹt quy mô | ThS. Dương Minh Triết">
+<meta property="og:description" content="Bài tự chẩn đoán 6 câu giúp chủ doanh nghiệp thấy ngay đang kẹt ở giao việc, nhân sự chủ chốt hay tư duy người chủ — kèm 3 việc nên làm trong 7 ngày và suất 3 buổi Zoom miễn phí 08–10/01/2027.">
+<meta property="og:url" content="https://site.duongminhtriet.com/chan-doan/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preload" as="image" href="/assets/hero-chan-doan.webp">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DF1RMQH9NE"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-DF1RMQH9NE', { anonymize_ip: true });
-(function(){
-  const p = new URLSearchParams(location.search);
-  const s = JSON.parse(sessionStorage.getItem('mt_attr') || '{}');
-  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(k=>{
-    const v = p.get(k); if (v) s[k] = v.slice(0,200);
-  });
-  sessionStorage.setItem('mt_attr', JSON.stringify(s));
-  window.mtAttr = s;
-})();
-</script>
 <style>
-:root{--ink:#0F172A;--muted:#475569;--navy:#10233F;--teal:#0D6E6E;--teal-dark:#095252;--gold:#E8C675;--paper:#FFFFFF;--bg:#F6F8FA;--stroke:#D6DEE8;--max:52rem}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:var(--navy);color:#fff;padding:14px 20px}
-.bar{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:800;font-size:13.5px;letter-spacing:.04em}
-header a{color:var(--gold);font-size:13.5px;font-weight:600;text-decoration:none}
-main{max-width:var(--max);margin:0 auto;padding:28px 18px 64px}
-.eyebrow{display:inline-block;background:#E6F4F4;color:var(--teal-dark);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px;margin-bottom:12px}
-h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px;max-width:24ch}
-.lede{color:var(--muted);margin:0 0 22px;max-width:58ch}
-.panel{background:var(--paper);border:1px solid var(--stroke);border-radius:14px;padding:clamp(20px,4vw,30px);margin-bottom:20px}
-.progress{height:6px;background:#E2E8F0;border-radius:99px;overflow:hidden;margin-bottom:18px}
-.progress>div{height:100%;width:0;background:var(--teal);transition:width .25s ease}
-.q-step{display:none}.q-step.active{display:block}
-.q-num{font-size:13px;font-weight:700;color:var(--teal-dark);margin-bottom:6px}
-.q-title{font-size:20px;font-weight:700;line-height:1.35;margin:0 0 16px}
-.opts{display:grid;gap:10px}
-.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--stroke);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15.5px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
-.opt:hover,.opt:focus-visible{border-color:var(--teal);background:#F2FAFA;outline:none}
-.opt-key{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #94A3B8;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);margin-top:1px}
-.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.btn-ghost{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline}
-.result-box{display:none}
-.result-tag{display:inline-block;background:var(--navy);color:var(--gold);padding:4px 10px;border-radius:4px;font-size:12.5px;font-weight:700;margin-bottom:10px}
-.result-box h2{font-size:clamp(22px,3.6vw,28px);line-height:1.22;margin:0 0 10px}
-.actions-list{margin:14px 0 0;padding-left:20px;color:#1E293B}
-.actions-list li{margin-bottom:8px}
-.lead-card{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(20px,4vw,28px);margin-top:20px}
-.lead-card h3{margin:0 0 6px;font-size:21px}
-.lead-card p{color:#CBD5E1;font-size:14.5px;margin:0 0 16px}
-.f-grid{display:grid;gap:12px}
-@media(min-width:560px){.f-grid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
-label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px;color:#F1F5F9}
-input,select{width:100%;min-height:46px;padding:10px 12px;border-radius:8px;border:1px solid #94A3B8;font:inherit;font-size:15px;color:var(--ink);background:#fff}
-.btn-submit{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--gold);color:#142238;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;margin-top:10px}
-.btn-submit:hover{background:#F3D68C}
-.btn-submit:disabled{opacity:.7;cursor:progress}
-.err{background:#FEE2E2;color:#7F1D1D;padding:10px 12px;border-radius:8px;font-size:14px;margin-top:10px;display:none}
-.done{display:none;background:#0F2C2C;border:1px solid #2C7A7B;border-radius:10px;padding:18px;margin-top:12px;color:#E6FFFA}
-.done a{display:inline-block;background:var(--gold);color:#142238;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:8px;margin-top:10px}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
-footer a{color:var(--teal-dark)}
+
+  :root {
+    --bg-deep: #071528;
+    --bg-navy: #0B1F3A;
+    --surface: rgba(18, 42, 75, 0.72);
+    --surface-strong: #122A4B;
+    --border: rgba(212, 175, 99, 0.24);
+    --border-strong: rgba(212, 175, 99, 0.58);
+    --gold: #D4AF63;
+    --gold-soft: rgba(212, 175, 99, 0.14);
+    --ink: #F5F3EE;
+    --muted: #B6C5D8;
+    --teal: #5EC8AC;
+    --teal-soft: rgba(94, 200, 172, 0.14);
+    --coral: #E07A62;
+    --coral-soft: rgba(224, 122, 98, 0.14);
+    --radius: 20px;
+    --shadow: 0 24px 60px rgba(2, 8, 18, 0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 80% 0%, #102B4F 0%, var(--bg-deep) 48%, #040D1A 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top sticky preview bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(7, 21, 40, 0.86);
+    border-bottom: 1px solid rgba(212, 175, 99, 0.22);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--teal));
+    box-shadow: 0 0 12px rgba(212, 175, 99, 0.6);
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid rgba(182, 197, 216, 0.24);
+    background: rgba(18, 42, 75, 0.45);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .tab-btn:hover {
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(212, 175, 99, 0.24), rgba(212, 175, 99, 0.08));
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(212, 175, 99, 0.28);
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  .page-view { display: none; animation: fadeIn 0.35s ease; }
+  .page-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Luxury Hero */
+  .hero {
+    position: relative;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #071528;
+    box-shadow: var(--shadow);
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(7, 21, 40, 0.96) 0%, rgba(7, 21, 40, 0.88) 44%, rgba(7, 21, 40, 0.32) 78%, rgba(7, 21, 40, 0.14) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 630px;
+    padding: 46px 48px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(212, 175, 99, 0.45);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .gold-text { color: var(--gold); }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 26px;
+    max-width: 540px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-primary {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #E2C27B 0%, #C89E4A 100%);
+    color: #071528;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 26px rgba(212, 175, 99, 0.28);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(212, 175, 99, 0.4); }
+  .btn-secondary {
+    appearance: none;
+    border: 1px solid rgba(212, 175, 99, 0.48);
+    background: rgba(11, 31, 58, 0.72);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid rgba(182, 197, 216, 0.16);
+    border-radius: 18px;
+    padding: 18px 20px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .metric-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(212, 175, 99, 0.32);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .metric-icon.teal { background: var(--teal-soft); border-color: rgba(94, 200, 172, 0.35); color: var(--teal); }
+  .metric-icon.coral { background: var(--coral-soft); border-color: rgba(224, 122, 98, 0.35); color: var(--coral); }
+  .metric-val { font-size: 19px; font-weight: 800; color: var(--ink); }
+  .metric-lbl { font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  .section { margin-top: 40px; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .section-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  h2 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; letter-spacing: -0.015em; }
+  .section-sub { font-size: 14px; color: var(--muted); max-width: 540px; }
+
+  /* Diagnostic panel */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .glass-card {
+    background: linear-gradient(155deg, rgba(18, 42, 75, 0.84) 0%, rgba(10, 26, 48, 0.9) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 18px 42px rgba(2, 8, 18, 0.32);
+  }
+  .progress-wrap { margin-bottom: 22px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 16%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--teal) 100%);
+    transition: width 0.35s ease;
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--gold-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .q-title { font-size: 20px; font-weight: 700; margin-bottom: 18px; line-height: 1.38; }
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(182, 197, 216, 0.22);
+    background: rgba(7, 21, 40, 0.52);
+    color: var(--ink);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.18s ease;
+  }
+  .opt-btn:hover {
+    border-color: var(--gold);
+    background: rgba(212, 175, 99, 0.1);
+  }
+  .opt-btn.selected {
+    border-color: var(--teal);
+    background: rgba(94, 200, 172, 0.16);
+    color: #fff;
+  }
+  .opt-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    gap: 12px;
+  }
+
+  /* Live radar & bar visualization */
+  .bar-row { margin-bottom: 16px; }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.45s ease;
+  }
+  .result-banner {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 99, 0.48);
+    background: linear-gradient(135deg, rgba(212, 175, 99, 0.12), rgba(18, 42, 75, 0.6));
+  }
+  .result-title { font-size: 17px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+  .result-text { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+
+  /* Authority card with REAL portrait */
+  .authority {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    align-items: center;
+    background: linear-gradient(135deg, #102A4B 0%, #091B33 100%);
+    border: 1px solid rgba(212, 175, 99, 0.34);
+    border-radius: 22px;
+    padding: 22px 26px;
+    margin-top: 28px;
+  }
+  .authority img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 18px;
+    border: 2px solid rgba(212, 175, 99, 0.55);
+  }
+  .auth-name { font-size: 20px; font-weight: 800; color: var(--ink); }
+  .auth-role { font-size: 13px; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .auth-quote { font-size: 14px; color: var(--muted); }
+
+  /* Tool page: 6-step delegation builder */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid rgba(182, 197, 216, 0.18);
+    border-radius: 16px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .step-card:hover { border-color: var(--gold); }
+  .step-card.done { border-color: rgba(94, 200, 172, 0.65); background: rgba(94, 200, 172, 0.08); }
+  .step-card.active-step { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(212, 175, 99, 0.45); }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .step-card.done .step-num { background: var(--teal-soft); color: var(--teal); }
+  .step-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-hint { font-size: 12.5px; color: var(--muted); }
+
+  .builder-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(182, 197, 216, 0.26);
+    background: rgba(7, 21, 40, 0.78);
+    color: var(--ink);
+    padding: 11px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--gold); }
+  .preview-box {
+    background: #061222;
+    border: 1px solid rgba(212, 175, 99, 0.3);
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 13.5px;
+    color: var(--ink);
+    white-space: pre-wrap;
+    line-height: 1.62;
+    min-height: 220px;
+  }
+
+  /* Cost calculator */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .big-cost {
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: 800;
+    color: var(--coral);
+    letter-spacing: -0.02em;
+    margin: 6px 0;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+
+  /* CTA footer card */
+  .cta-band {
+    margin-top: 38px;
+    border-radius: 24px;
+    padding: 32px 34px;
+    background: linear-gradient(135deg, #16345C 0%, #0B1F3A 60%, #102B48 100%);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #122A4B;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.22s ease;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Handoff tab */
+  .handoff-list { display: grid; gap: 12px; margin-top: 14px; }
+  .handoff-item {
+    background: var(--surface);
+    border: 1px solid rgba(182, 197, 216, 0.18);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-content { padding: 34px 24px; }
+    .hero-scrim { background: linear-gradient(180deg, rgba(7, 21, 40, 0.92) 0%, rgba(7, 21, 40, 0.78) 65%, rgba(7, 21, 40, 0.65) 100%); }
+    .metrics-strip, .diag-grid, .steps-grid, .builder-grid, .calc-grid { grid-template-columns: 1fr; }
+    .authority { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  }
+
+
+/* ==== hermes_mt bổ sung: form, kết quả, mobile ==== */
+.page-view{display:block;}
+.reg-form{display:grid;gap:14px;margin-top:18px;}
+.reg-form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em;}
+.reg-form input,.reg-form select{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;
+  border:1px solid rgba(212,175,99,.35);background:rgba(7,21,40,.72);color:var(--ink);font:inherit;font-size:15px;}
+.reg-form input:focus,.reg-form select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,99,.18);}
+.reg-form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;}
+.form-loi{color:#F3A38E;font-size:14px;margin:0;}
+.micro{font-size:12.5px;color:var(--muted);margin:2px 0 0;line-height:1.5;}
+#reg-success{display:grid;gap:12px;}
+#reg-success h3{margin:0 0 4px;font-size:22px;}
+#reg-success .nut-nhom{display:grid;gap:10px;margin-top:8px;}
+#result-viec{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.65;}
+#result-viec li{margin-bottom:4px;}
+.result-banner{margin-top:18px;}
+.step-card{cursor:pointer;}
+@media (max-width:430px){
+  .hero-content{padding:26px 18px 30px;}
+  .hero-actions .btn-primary,.hero-actions .btn-secondary{width:100%;text-align:center;min-height:50px;}
+  .diag-grid,.builder-grid,.calc-grid{grid-template-columns:1fr!important;}
+  .big-cost{font-size:34px;line-height:1.15;}
+  .authority{flex-direction:column;text-align:center;}
+  .authority img{width:120px;height:120px;margin:0 auto;}
+  .cta-band{flex-direction:column;align-items:flex-start;gap:16px;}
+  body{overflow-x:hidden;}
+}
+
 </style>
 </head>
-<body data-landing-variant="chan_doan_v1">
-<header><div class="bar"><span class="brand">MINH TRIẾT GROUP · CHẨN ĐOÁN DOANH NGHIỆP</span><a href="/2/">Xem lịch 3 buổi Zoom</a></div></header>
-<main>
-  <span class="eyebrow">CÔNG CỤ TỰ ĐÁNH GIÁ · 3 PHÚT · MIỄN PHÍ</span>
-  <h1>Doanh nghiệp của bạn đang kẹt ở chủ, ở đội ngũ hay ở dòng tiền?</h1>
-  <p class="lede">Chọn phương án sát thực tế nhất trong 6 câu ngắn dưới đây. Bạn sẽ thấy ngay nút thắt chính cần gỡ trước và nhận bản gợi ý hành động cùng suất mời 3 buổi Zoom miễn phí của ThS. Dương Minh Triết.</p>
-
-  <section class="panel" id="quiz-panel">
-    <div class="progress"><div id="bar"></div></div>
-
-    <div class="q-step active" data-step="0">
-      <div class="q-num">Câu 1 / 6</div>
-      <h2 class="q-title">Hiện tại doanh nghiệp hoặc đội ngũ bạn đang phụ trách có quy mô bao nhiêu người?</h2>
-      <div class="opts">
-        <button class="opt" type="button" data-team="under_5" data-pain=""><span class="opt-key">A</span><span>Dưới 5 người (hoặc đang tự vận hành là chính)</span></button>
-        <button class="opt" type="button" data-team="5_15" data-pain=""><span class="opt-key">B</span><span>Từ 5 đến 15 nhân sự</span></button>
-        <button class="opt" type="button" data-team="15_50" data-pain=""><span class="opt-key">C</span><span>Từ 15 đến 50 nhân sự</span></button>
-        <button class="opt" type="button" data-team="over_50" data-pain=""><span class="opt-key">D</span><span>Trên 50 nhân sự</span></button>
+<body data-landing-variant="chan_doan_v2_pro" data-pain-default="nhan_su">
+<div class="hero">
+  <img class="hero-bg" src="/assets/hero-chan-doan.webp" alt="La bàn vàng chẩn đoán điểm nghẽn doanh nghiệp" fetchpriority="high" width="1200" height="900">
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <div class="eyebrow">✦ BÀI TỰ CHẨN ĐOÁN 3 PHÚT · MIỄN PHÍ CHO CHỦ DOANH NGHIỆP</div>
+    <h1>Tìm đúng <span class="gold-text">điểm nghẽn gốc</span> khiến bạn giỏi vẫn kẹt quy mô</h1>
+    <p class="hero-desc">Trả lời 6 câu thực tế để thấy ngay công ty đang kẹt ở Giao việc, Nhân sự chủ chốt hay Tư duy người chủ — kèm lộ trình tháo gỡ và suất tham dự 3 buổi Zoom miễn phí.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" id="start-quiz-btn" type="button">Bắt đầu chẩn đoán ngay (60 giây)</button>
+      <a class="btn-secondary" href="/2/" target="_blank" rel="noopener">Xem lịch 3 buổi Zoom (08–10/01)</a>
+    </div>
+    <p class="micro" style="margin-top:14px">0đ học phí · Không cần thẻ · Nhận kết quả tức thì · ThS. Dương Minh Triết (Trung tâm KHTL – GD Việt Nam)</p>
+  </div>
+</div>
+<section class="section" id="quiz-section">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">Bảng chẩn đoán 6 câu</div>
+      <h2>Đo mức kẹt hệ thống hiện tại của bạn</h2>
+    </div>
+    <div class="section-sub">Chọn câu trả lời gần đúng nhất với 30 ngày qua — biểu đồ áp lực cập nhật ngay.</div>
+  </div>
+  <div class="diag-grid">
+    <div class="glass-card">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="q-counter">Câu 1 / 6</span><span id="q-pct">17%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="q-progress"></div></div>
+      </div>
+      <div id="q-area">
+        <div class="q-tag" id="q-tag">Giao việc &amp; Quy trình</div>
+        <div class="q-title" id="q-title"></div>
+        <div class="options-list" id="q-options"></div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-secondary" id="prev-q-btn" type="button">← Câu trước</button>
+        <button class="btn-secondary" id="reset-q-btn" type="button">Làm lại</button>
+        <button class="btn-primary" id="next-q-btn" type="button">Câu tiếp →</button>
       </div>
     </div>
-
-    <div class="q-step" data-step="1">
-      <div class="q-num">Câu 2 / 6</div>
-      <h2 class="q-title">Nếu bạn tắt điện thoại đi nghỉ 7 ngày không kiểm tra công việc, điều gì dễ xảy ra nhất?</h2>
-      <div class="opts">
-        <button class="opt" type="button" data-pain="om_viec"><span class="opt-key">A</span><span>Việc quan trọng đứng lại, chờ tôi về duyệt</span></button>
-        <button class="opt" type="button" data-pain="nhan_su"><span class="opt-key">B</span><span>Đội ngũ vẫn làm nhưng sai lệch, thiếu phối hợp</span></button>
-        <button class="opt" type="button" data-pain="dong_tien"><span class="opt-key">C</span><span>Lo nhất chuyện thu–chi và các khoản đến hạn</span></button>
-        <button class="opt" type="button" data-pain="mo_thuc"><span class="opt-key">D</span><span>Cũng chạy được nhưng tôi vẫn thấy bất an, không yên tâm</span></button>
+    <div class="glass-card" id="result-block">
+      <div class="section-kicker" style="color:var(--gold);">Bản đồ sức khỏe vận hành</div>
+      <h3 style="font-size:19px;margin-bottom:16px;">Mức áp lực theo từng trụ cột</h3>
+      <div class="bar-row">
+        <div class="bar-label"><span>Giao việc &amp; Quy trình</span><span id="score-giao-viec" style="color:var(--gold);">0%</span></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-giao-viec" style="width:0%;background:linear-gradient(90deg,#D4AF63,#F0D594);"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Nhân sự chủ chốt &amp; Giữ người</span><span id="score-nhan-su" style="color:var(--coral);">0%</span></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-nhan-su" style="width:0%;background:linear-gradient(90deg,#E07A62,#F3A38E);"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Tư duy &amp; Năng lượng chủ DN</span><span id="score-tu-duy" style="color:var(--teal);">0%</span></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-tu-duy" style="width:0%;background:linear-gradient(90deg,#5EC8AC,#8CE0C9);"></div></div>
+      </div>
+      <div class="result-banner">
+        <div class="result-title" id="result-title">Chọn đáp án để xem điểm nghẽn chính</div>
+        <div class="result-text" id="result-text">Hệ thống sẽ gợi ý đúng tài liệu cần tải và 3 việc nên làm trong 7 ngày tới.</div>
+        <ul id="result-viec"></ul>
+        <a class="btn-primary" id="result-gift-link" href="/qua-tang/?pain=giao_viec" target="_blank" rel="noopener"
+           style="padding:10px 16px;font-size:13.5px;">Xem bộ quà tặng đúng điểm nghẽn →</a>
       </div>
     </div>
-
-    <div class="q-step" data-step="2">
-      <div class="q-num">Câu 3 / 6</div>
-      <h2 class="q-title">Điều nào đang chiếm nhiều năng lượng của bạn nhất trong 30 ngày qua?</h2>
-      <div class="opts">
-        <button class="opt" type="button" data-pain="om_viec"><span class="opt-key">A</span><span>Phải tự nhảy vào xử lý lại những việc đã giao</span></button>
-        <button class="opt" type="button" data-pain="nhan_su"><span class="opt-key">B</span><span>Tuyển mãi không ra người phù hợp, nhân sự chủ chốt nghỉ việc</span></button>
-        <button class="opt" type="button" data-pain="dong_tien"><span class="opt-key">C</span><span>Doanh thu có nhưng cuối tháng vẫn căng dòng tiền</span></button>
-        <button class="opt" type="button" data-pain="mo_thuc"><span class="opt-key">D</span><span>Cứ phát triển tới một ngưỡng lại gặp trục trặc lặp lại</span></button>
-      </div>
+  </div>
+</section><section class="section" id="dang-ky">
+  <div class="glass-card" style="max-width:760px;margin:0 auto;">
+    <div id="form-than">
+      <div class="section-kicker">Nhận bản hành động</div>
+      <h2 style="margin:6px 0 8px;">Nhận bản hành động chi tiết cho nút thắt "<span id="ten-nut-that">đang kẹt</span>" &amp; giữ suất 3 buổi Zoom miễn phí</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin:0 0 4px;">Điền 3 thông tin để nhận ngay tài liệu đúng vấn đề của bạn + đường vào phòng Zoom “Chuyển Dịch Tư Duy Làm Chủ” (19:30–21:30 · 08–10/01/2027 · 0đ học phí).</p>
+      <p id="pain-note" style="color:var(--gold);font-size:13.5px;margin:8px 0 0;"></p>
+      <form id="quiz-form" class="reg-form" data-door="chan_doan" data-pain="nhan_su" novalidate>
+        <div class="field">
+          <label for="ten">Họ và tên</label>
+          <input id="ten" name="ten" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email nhận tài liệu &amp; link Zoom</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="field">
+          <label for="sdt">Số điện thoại / Zalo</label>
+          <input id="sdt" name="sdt" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="field">
+          <label for="team_size">Quy mô đội ngũ hiện tại</label>
+          <select id="team_size" name="team_size" required>
+            <option value="">Chọn nhanh</option>
+            <option value="duoi_5">Dưới 5 người (Solo/khởi sự)</option>
+            <option value="5_15">5 – 15 người</option>
+            <option value="15_50">15 – 50 người</option>
+            <option value="tren_50">Trên 50 người</option>
+          </select>
+        </div>
+        
+        <p class="form-loi" hidden></p>
+        <button class="btn-primary" type="submit" style="min-height:50px;width:100%;">GỬI TÀI LIỆU &amp; GIỮ SUẤT MIỄN PHÍ NGAY</button>
+        <p class="micro">Thông tin được bảo mật, không spam. Chỉ gửi đúng tài liệu chẩn đoán &amp; lịch học 3 buổi Zoom.</p>
+      </form>
     </div>
-
-    <div class="q-step" data-step="3">
-      <div class="q-num">Câu 4 / 6</div>
-      <h2 class="q-title">Khi giao một đầu việc mới cho nhân viên, bạn thường giao theo cách nào?</h2>
-      <div class="opts">
-        <button class="opt" type="button" data-pain="om_viec"><span class="opt-key">A</span><span>Nói miệng nhanh qua Zalo/cuộc họp, xong đâu tính đó</span></button>
-        <button class="opt" type="button" data-pain="nhan_su"><span class="opt-key">B</span><span>Giao rõ mục tiêu nhưng nhân viên ít chủ động đề xuất cách làm</span></button>
-        <button class="opt" type="button" data-pain="dong_tien"><span class="opt-key">C</span><span>Tự làm cho nhanh vì sợ giao rồi sửa còn tốn tiền hơn</span></button>
-        <button class="opt" type="button" data-pain="mo_thuc"><span class="opt-key">D</span><span>Khó buông quyền vì từng bị người mình tin làm thất vọng</span></button>
-      </div>
-    </div>
-
-    <div class="q-step" data-step="4">
-      <div class="q-num">Câu 5 / 6</div>
-      <h2 class="q-title">Nhìn lại 2–3 năm gần đây, đâu là câu mô tả sát nhất hành trình của bạn?</h2>
-      <div class="opts">
-        <button class="opt" type="button" data-pain="dong_tien"><span class="opt-key">A</span><span>Bán nhiều hơn nhưng lợi nhuận ròng và tiền mặt không tăng tương xứng</span></button>
-        <button class="opt" type="button" data-pain="nhan_su"><span class="opt-key">B</span><span>Đội ngũ thay máu liên tục, văn hóa làm việc rời rạc</span></button>
-        <button class="opt" type="button" data-pain="om_viec"><span class="opt-key">C</span><span>Thời gian làm việc của chủ ngày càng dài, ít thời gian cho gia đình</span></button>
-        <button class="opt" type="button" data-pain="mo_thuc"><span class="opt-key">D</span><span>Công việc và chuyện gia đình/cảm xúc cá nhân kéo lùi lẫn nhau</span></button>
-      </div>
-    </div>
-
-    <div class="q-step" data-step="5">
-      <div class="q-num">Câu 6 / 6</div>
-      <h2 class="q-title">Mục tiêu ưu tiên nhất của bạn trong 90 ngày tới là gì?</h2>
-      <div class="opts">
-        <button class="opt" type="button" data-pain="om_viec"><span class="opt-key">A</span><span>Chuẩn hóa giao việc để bớt ôm việc vụn</span></button>
-        <button class="opt" type="button" data-pain="nhan_su"><span class="opt-key">B</span><span>Xây đội ngũ nòng cốt chủ động và gắn bó hơn</span></button>
-        <button class="opt" type="button" data-pain="dong_tien"><span class="opt-key">C</span><span>Siết lại dòng tiền thu–chi trước khi mở rộng thêm</span></button>
-        <button class="opt" type="button" data-pain="mo_thuc"><span class="opt-key">D</span><span>Gỡ mô thức lặp lại trong quyết định kinh doanh và cuộc sống</span></button>
-      </div>
-    </div>
-
-    <div class="nav-row">
-      <button class="btn-ghost" type="button" id="btn-back" style="visibility:hidden">← Quay lại câu trước</button>
-      <span id="status-txt" style="font-size:13px;color:var(--muted)">Chọn 1 phương án để chuyển tiếp</span>
-    </div>
-
-    <div class="result-box" id="result-box">
-      <span class="result-tag" id="res-tag">KẾT QUẢ CHẨN ĐOÁN</span>
-      <h2 id="res-title"></h2>
-      <p id="res-desc"></p>
-      <ul class="actions-list" id="res-actions"></ul>
-
-      <div class="lead-card">
-        <h3>Nhận bản PDF giải pháp chi tiết + Giữ suất 3 buổi Zoom miễn phí</h3>
-        <p>ThS. Dương Minh Triết trực tiếp phân tích sâu cách tháo gỡ nút thắt này trong 3 buổi tối 08–10/01/2027 (19:30–21:30, tài trợ 100% học phí).</p>
-        <form id="lead-form">
-          <div class="f-grid">
-            <div class="full">
-              <label for="ten">Họ và tên</label>
-              <input id="ten" type="text" required minlength="2" maxlength="200" placeholder="Ví dụ: Nguyễn Minh An">
-            </div>
-            <div>
-              <label for="email">Email nhận tài liệu &amp; vé Zoom</label>
-              <input id="email" type="email" required maxlength="254" placeholder="ban@doanhnghiep.vn">
-            </div>
-            <div>
-              <label for="sdt">Số điện thoại Zalo</label>
-              <input id="sdt" type="tel" required inputmode="tel" maxlength="22" placeholder="09xx xxx xxx">
-            </div>
-          </div>
-          <input type="text" name="hp_check" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
-          <button class="btn-submit" id="btn-submit" type="submit">Nhận kết quả chi tiết &amp; Giữ suất miễn phí</button>
-          <div class="err" id="err-box"></div>
-        </form>
-        <div class="done" id="done-box">
-          <strong>Đã ghi nhận thành công!</strong><br>
-          Vui lòng kiểm tra email để nhận tài liệu đúng nút thắt của bạn và bấm vào nhóm Zalo bên dưới để nhận lịch 3 buổi Zoom (08–10/01/2027, 19:30).
-          <div><a href="/zalo/">Vào nhóm Zalo nhận lịch học →</a></div>
-          <div><a id="nut-qua-tang" href="/qua-tang/">Nhận bộ quà tặng ngay, không cần chờ email →</a></div>
+    <div id="reg-success" hidden>
+      <h3>Đã ghi nhận suất của <span data-ten></span>!</h3>
+      <p style="color:var(--muted);font-size:14.5px;margin:0;">Kiểm tra hộp thư <b data-email style="color:var(--ink)"></b> trong 1–2 phút tới để nhận tài liệu và link Zoom.</p>
+      <div class="nut-nhom">
+        <a class="btn-primary" data-zalo href="https://zalo.me/g/kdoss7wklp400h0sfxjz" target="_blank" rel="noopener">Vào nhóm Zalo nhận lịch &amp; link Zoom</a>
+        <a class="btn-secondary" data-link-gift href="/qua-tang/?pain=nhan_su">Mở ngay bộ tài liệu đúng nút thắt của bạn</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;">
+          <a class="btn-secondary" style="padding:9px 12px;" target="_blank" rel="noopener"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Zoom%20Chuy%E1%BB%83n%20D%E1%BB%8Bch%20T%C6%B0%20Duy%20L%C3%A0m%20Ch%E1%BB%A7%20%E2%80%94%20Bu%E1%BB%95i%201&dates=20270108T123000Z/20270108T143000Z&details=Bu%E1%BB%95i%201%20l%C3%BAc%2019%3A30%20ng%C3%A0y%2008%2F01%2F2027%20(gi%E1%BB%9D%20VN).%20Link%20Zoom%20g%E1%BB%ADi%20qua%20email%20v%C3%A0%20nh%C3%B3m%20Zalo.&location=Zoom">Thêm lịch buổi 1 (08/01)</a>
+          <a class="btn-secondary" style="padding:9px 12px;" target="_blank" rel="noopener"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Zoom%20Chuy%E1%BB%83n%20D%E1%BB%8Bch%20T%C6%B0%20Duy%20L%C3%A0m%20Ch%E1%BB%A7%20%E2%80%94%20Bu%E1%BB%95i%202&dates=20270109T123000Z/20270109T143000Z&details=Bu%E1%BB%95i%202%20l%C3%BAc%2019%3A30%20ng%C3%A0y%2009%2F01%2F2027%20(gi%E1%BB%9D%20VN).&location=Zoom">Buổi 2 (09/01)</a>
+          <a class="btn-secondary" style="padding:9px 12px;" target="_blank" rel="noopener"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Zoom%20Chuy%E1%BB%83n%20D%E1%BB%8Bch%20T%C6%B0%20Duy%20L%C3%A0m%20Ch%E1%BB%A7%20%E2%80%94%20Bu%E1%BB%95i%203&dates=20270110T123000Z/20270110T143000Z&details=Bu%E1%BB%95i%203%20l%C3%BAc%2019%3A30%20ng%C3%A0y%2010%2F01%2F2027%20(gi%E1%BB%9D%20VN).&location=Zoom">Buổi 3 (10/01)</a>
         </div>
       </div>
     </div>
-  </section>
-
-  <footer>Minh Triết Group · <a href="https://duongminhtriet.com/" target="_blank" rel="noopener">duongminhtriet.com</a></footer>
-</main>
-
+  </div>
+</section>
+<div class="authority">
+  <img src="https://duongminhtriet.com/wp-content/uploads/2026/10/duong-minh-triet-chan-dung-ngoi.jpg"
+       alt="ThS. Dương Minh Triết" loading="lazy" width="640" height="800"
+       style="object-fit:cover;object-position:top center;">
+  <div>
+    <div class="auth-name">ThS. Dương Minh Triết</div>
+    <div class="auth-role">Trung tâm Khoa học Tâm lý – Giáo dục Việt Nam</div>
+    <p class="auth-quote">“3 buổi Zoom miễn phí 08–10/01/2027 (19:30–21:30, giờ VN): Buổi 1 rà dòng tiền, nhân sự và vai trò người chủ — chọn đúng điểm nghẽn nên tháo trước. Buổi 2 dẫn dắt đội ngũ chủ động và chuẩn hóa giao việc để bớt phải nhắc lại. Buổi 3 nhìn lại bức tranh vận hành dài hạn và cách gỡ mô thức ôm việc lặp lại.”</p>
+  </div>
+</div>
+<footer style="padding:32px 20px 48px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;">
+  <div>Chương trình “Chuyển Dịch Tư Duy Làm Chủ” · ThS. Dương Minh Triết · Trung tâm KHTL – GD Việt Nam</div>
+  <div>3 buổi Zoom online miễn phí · 19:30–21:30 các ngày 08, 09, 10/01/2027 · <a href="https://duongminhtriet.com" style="color:var(--gold)">duongminhtriet.com</a></div>
+</footer>
 <script>
-const PROFILES = {
-  om_viec: {
-    tag: 'NÚT THẮT CHÍNH: ÔM VIỆC & QUÁ TẢI NGƯỜI CHỦ',
-    title: 'Doanh nghiệp đang chạy bằng thời gian của riêng bạn',
-    desc: 'Điểm nghẽn lớn nhất không nằm ở việc bạn thiếu cố gắng, mà ở chỗ mọi đầu việc quan trọng vẫn phải qua tay bạn duyệt mới yên tâm. Càng tăng trưởng, bạn càng kẹt.',
-    actions: [
-      'Liệt kê 5 việc lặp lại mỗi tuần đang buộc nhân viên phải hỏi lại bạn.',
-      'Áp dụng Phiếu giao việc 6 dòng: Ai chịu trách nhiệm, kết quả đầu ra, mốc báo cáo.',
-      'Chuẩn bị 1 tình huống giao việc cụ thể để mang vào buổi 2 (09/01) tháo trực tiếp cùng Thầy Triết.'
-    ],
-    roleLabel: 'Ôm việc & quá tải'
-  },
-  nhan_su: {
-    tag: 'NÚT THẮT CHÍNH: ĐỘI NGŨ & PHỐI HỢP',
-    title: 'Đội ngũ thiếu sự chủ động và giữ chân người giỏi khó',
-    desc: 'Bạn đã có nhân sự nhưng khoảng cách giữa kỳ vọng của người chủ và cách làm thực tế của nhân viên còn lớn, dẫn tới sửa sai lặp lại và thay máu tốn kém.',
-    actions: [
-      'Chấm lại chi phí ẩn mỗi lần 1 nhân sự chủ chốt nghỉ việc (tuyển dụng + đào tạo + mất nhịp khách hàng).',
-      'Làm rõ 1 chuẩn chất lượng duy nhất trước khi đánh giá thái độ nhân viên.',
-      'Tập trung đặc biệt vào buổi 2 (09/01) về cách dẫn dắt và truyền đạt kỳ vọng.'
-    ],
-    roleLabel: 'Nhân sự & đội ngũ'
-  },
-  dong_tien: {
-    tag: 'NÚT THẮT CHÍNH: DÒNG TIỀN & ĐỘ TRỄ THU–CHI',
-    title: 'Có doanh thu nhưng vẫn chịu áp lực tiền mặt cuối tháng',
-    desc: 'Đây là bẫy phổ biến khi doanh nghiệp ưu tiên đẩy doanh số trước khi nhìn rõ độ trễ giữa ngày khách thực trả và ngày phải trả lương/nhà cung cấp.',
-    actions: [
-      'Đặt cạnh nhau 2 cột ngày: ngày tiền thật vào tài khoản và ngày phải chi cố định.',
-      'Khoanh vùng 1 khoản chi định kỳ kém hiệu quả nhất cần rà soát ngay tuần này.',
-      'Tham dự buổi 1 (08/01) để rà lại điểm nghẽn dòng tiền và thứ tự ưu tiên.'
-    ],
-    roleLabel: 'Dòng tiền & thu chi'
-  },
-  mo_thuc: {
-    tag: 'NÚT THẮT CHÍNH: MÔ THỨC LẶP LẠI CỦA NGƯỜI DẪN ĐẦU',
-    title: 'Bạn đang mắc kẹt ở chu kỳ trục trặc quen thuộc',
-    desc: 'Nhiều kỹ năng quản trị vẫn được học đủ, nhưng khi lên đến ngưỡng áp lực cao, phản xạ và niềm tin cũ của người chủ lại kéo quyết định đi vào lối mòn.',
-    actions: [
-      'Ghi lại 2 lần gần nhất doanh nghiệp hụt nhịp: quyết định ngay trước đó có điểm gì giống nhau?',
-      'Tách riêng quyết định theo số liệu với quyết định do cảm xúc bất an/muốn chứng minh.',
-      'Tham dự đủ 3 buổi (08–10/01) để nhìn rõ bức tranh gốc rễ của người làm chủ.'
-    ],
-    roleLabel: 'Mô thức lặp lại'
+/* ===== hermes_mt · tracking & form chung cho 2 trang phễu ===== */
+(function () {
+  var GA4_ID = 'G-DF1RMQH9NE';
+  var COHORT = '2027-01';
+  var ENDPOINT = 'https://duongminhtriet.com/wp-json/mt/v1/lead';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  if (!window.__ga4_loaded) {
+    window.__ga4_loaded = true;
+    gtag('js', new Date());
+    gtag('config', GA4_ID, { anonymize_ip: true });
   }
-};
 
-const steps = Array.from(document.querySelectorAll('.q-step'));
-const bar = document.getElementById('bar');
-const backBtn = document.getElementById('btn-back');
-const statusTxt = document.getElementById('status-txt');
-const resultBox = document.getElementById('result-box');
+  function track(name, params) {
+    try { window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  window.mtTrack = track;
 
-let idx = 0;
-let teamSize = '';
-const answers = [];
-let primaryPain = 'om_viec';
-
-function showStep(n) {
-  idx = n;
-  steps.forEach((s, i) => s.classList.toggle('active', i === n));
-  bar.style.width = ((n / steps.length) * 100) + '%';
-  backBtn.style.visibility = n > 0 && n < steps.length ? 'visible' : 'hidden';
-}
-
-document.querySelectorAll('.opt').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (idx === 0) teamSize = btn.dataset.team || 'under_5';
-    if (btn.dataset.pain) answers[idx] = btn.dataset.pain;
-    if (idx < steps.length - 1) {
-      showStep(idx + 1);
-    } else {
-      finishQuiz();
+  /* ---- bắt nguồn chiến dịch, giữ trong sessionStorage ---- */
+  function captureAttribution() {
+    var KEY = 'mt_attr';
+    var cu = {};
+    try { cu = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { cu = {}; }
+    var q = new URLSearchParams(location.search);
+    var map = {
+      utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign',
+      utm_content: 'utm_content', utm_term: 'utm_term',
+      gclid: 'gclid', fbclid: 'fbclid'
+    };
+    var coMoi = false;
+    Object.keys(map).forEach(function (k) {
+      var v = q.get(map[k]);
+      if (v) { cu[k] = v; coMoi = true; }
+    });
+    if (coMoi || !cu.landing_path) {
+      cu.landing_path = location.pathname;
+      try { sessionStorage.setItem(KEY, JSON.stringify(cu)); } catch (e) {}
     }
-  });
-});
-
-backBtn.addEventListener('click', () => {
-  if (idx > 0) showStep(idx - 1);
-});
-
-function finishQuiz() {
-  bar.style.width = '100%';
-  steps.forEach(s => s.classList.remove('active'));
-  backBtn.style.display = 'none';
-  statusTxt.style.display = 'none';
-
-  const count = {};
-  answers.filter(Boolean).forEach(p => { count[p] = (count[p] || 0) + 1; });
-  primaryPain = Object.entries(count).sort((a,b)=>b[1]-a[1])[0]?.[0] || 'om_viec';
-  const pf = PROFILES[primaryPain];
-
-  document.getElementById('res-tag').textContent = pf.tag;
-  document.getElementById('res-title').textContent = pf.title;
-  document.getElementById('res-desc').textContent = pf.desc;
-  const ul = document.getElementById('res-actions');
-  ul.innerHTML = pf.actions.map(t => `<li>${t}</li>`).join('');
-  resultBox.style.display = 'block';
-
-  gtag('event', 'chan_doan_hoan_thanh', {
-    pain_point: primaryPain,
-    team_size: teamSize,
-    source_door: 'chan_doan'
-  });
-}
-
-const TEAM_MAP = {
-  under_5: 'Founder Startup / Dưới 5 nhân sự',
-  '5_15': 'Chủ doanh nghiệp SME (5 - 15 nhân sự)',
-  '15_50': 'Chủ doanh nghiệp SME (15 - 50 nhân sự)',
-  over_50: 'Chủ doanh nghiệp SME (Trên 50 nhân sự)'
-};
-
-document.getElementById('lead-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const errBox = document.getElementById('err-box');
-  errBox.style.display = 'none';
-  const hp = e.target.querySelector('[name="hp_check"]').value;
-  if (hp) return;
-
-  const ten = document.getElementById('ten').value.trim().replace(/\s+/g,' ');
-  const email = document.getElementById('email').value.trim();
-  const sdt = document.getElementById('sdt').value.replace(/[\s().-]/g,'');
-  if (ten.length < 2) { errBox.textContent = 'Anh/chị vui lòng nhập họ và tên.'; errBox.style.display = 'block'; return; }
-  if (!/^(?:0|\+84)[35789]\d{8}$/.test(sdt)) { errBox.textContent = 'Anh/chị vui lòng nhập số điện thoại Zalo hợp lệ.'; errBox.style.display = 'block'; return; }
-
-  const btn = document.getElementById('btn-submit');
-  btn.disabled = true; btn.textContent = 'Đang gửi…';
-  const attr = window.mtAttr || {};
-
-  try {
-    const res = await fetch('https://duongminhtriet.com/wp-json/mt/v1/lead', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({
-        ten, email, dien_thoai: sdt,
-        vai_tro: TEAM_MAP[teamSize] || 'Chủ doanh nghiệp SME',
-        source_door: 'chan_doan',
-        pain_point: primaryPain,
-        team_size: teamSize,
-        landing_variant: 'chan_doan_v1',
-        utm_source: attr.utm_source || '',
-        utm_medium: attr.utm_medium || '',
-        utm_campaign: attr.utm_campaign || '',
-        utm_content: attr.utm_content || '',
-        gclid: attr.gclid || '',
-        fbclid: attr.fbclid || ''
-      })
-    });
-    const data = await res.json().catch(()=>({}));
-    if (!res.ok || data.ok !== true) throw new Error('failed');
-    e.target.style.display = 'none';
-    document.getElementById('done-box').style.display = 'block';
-    var q = document.getElementById('nut-qua-tang');
-    if (q) q.href = '/qua-tang/?pain=' + encodeURIComponent(primaryPain || '');
-    gtag('event', 'dang_ky_thanh_cong', {
-      landing_variant: 'chan_doan_v1',
-      source_door: 'chan_doan',
-      pain_point: primaryPain,
-      team_size: teamSize
-    });
-  } catch(err) {
-    errBox.textContent = 'Chưa gửi được thông tin. Anh/chị kiểm tra kết nối rồi thử lại giúp nhé.';
-    errBox.style.display = 'block';
-  } finally {
-    btn.disabled = false; btn.textContent = 'Nhận kết quả chi tiết & Giữ suất miễn phí';
+    return cu;
   }
-});
+  var ATTR = captureAttribution();
+  window.mtAttr = ATTR;
+
+  function soDienThoaiOk(s) {
+    var t = (s || '').replace(/[\s.\-()]/g, '');
+    return /^(?:\+84|0)\d{9,10}$/.test(t);
+  }
+  function emailOk(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((s || '').trim()); }
+
+  window.mtNapForm = function (tenForm) {
+    var f = document.getElementById(tenForm);
+    if (!f) return null;
+
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var ten = (f.querySelector('#ten').value || '').trim();
+      var email = (f.querySelector('#email').value || '').trim();
+      var sdt = (f.querySelector('#sdt').value || '').trim();
+      var team = (f.querySelector('#team_size').value || '').trim();
+      var loi = f.querySelector('.form-loi');
+      var nut = f.querySelector('button[type=submit]');
+
+      function bao(s) { if (loi) { loi.textContent = s; loi.hidden = !s; } }
+      if (ten.length < 2) return bao('Anh/chị cho em xin họ tên để ghi nhận suất.');
+      if (!emailOk(email)) return bao('Email chưa đúng định dạng, anh/chị kiểm lại giúp em.');
+      if (!soDienThoaiOk(sdt)) return bao('Số điện thoại/Zalo chưa đúng (9–11 chữ số).');
+      if (!team) return bao('Anh/chị chọn giúp quy mô đội ngũ hiện tại.');
+
+      var pain = f.dataset.pain || (document.body.dataset.painDefault || 'nhan_su');
+      var variant = document.body.dataset.landingVariant || 'lp';
+      var payload = {
+        ten: ten,
+        email: email,
+        dien_thoai: sdt,
+        vai_tro: 'Chủ doanh nghiệp (' + team.replace('_', '–') + ' người)',
+        team_size: team,
+        source_door: f.dataset.door || variant,
+        pain_point: pain,
+        utm_source: ATTR.utm_source || '',
+        utm_medium: ATTR.utm_medium || '',
+        utm_campaign: ATTR.utm_campaign || '',
+        utm_content: ATTR.utm_content || '',
+        utm_term: ATTR.utm_term || '',
+        gclid: ATTR.gclid || '',
+        fbclid: ATTR.fbclid || '',
+        landing_variant: variant,
+        cohort_id: COHORT
+      };
+      var them = f.dataset.extra;
+      if (them && window.mtExtra) { Object.assign(payload, window.mtExtra()); }
+
+      bao('');
+      if (nut) { nut.disabled = true; nut.dataset.cu = nut.textContent; nut.textContent = 'Đang gửi…'; }
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, ma: r.status, d: d }; });
+      }).then(function (kq) {
+        if (!kq.ok || !kq.d || kq.d.ok !== true) throw new Error((kq.d && kq.d.loi) || 'lỗi máy chủ');
+        track('dang_ky_thanh_cong', {
+          source_door: payload.source_door, pain_point: payload.pain_point,
+          team_size: payload.team_size, landing_variant: payload.landing_variant,
+          destination: 'brevo'
+        });
+        window.mtXong(ten, email, pain, f);
+      }).catch(function (e) {
+        bao('Chưa gửi được (' + (e.message || 'lỗi mạng') + '). Anh/chị thử lại sau 1 phút nhé.');
+        if (nut) { nut.disabled = false; nut.textContent = nut.dataset.cu || 'Gửi lại'; }
+      });
+    });
+  };
+
+  window.mtXong = function (ten, email, pain, f) {
+    var than = document.getElementById('form-than');
+    var xong = document.getElementById('reg-success');
+    if (than) than.hidden = true;
+    if (!xong) return;
+    xong.hidden = false;
+    var t = xong.querySelector('[data-ten]'); if (t) t.textContent = ten;
+    var e = xong.querySelector('[data-email]'); if (e) e.textContent = email;
+    [].forEach.call(xong.querySelectorAll('[data-link-gift]'), function (a) {
+      a.href = '/qua-tang/?pain=' + encodeURIComponent(pain);
+    });
+    xong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    xong.querySelector('[data-zalo]').addEventListener('click', function () {
+      track('zalo_join_click', { source_door: document.body.dataset.landingVariant || '', cohort_id: COHORT });
+    });
+  };
+
+  /* nút Zalo / lịch ở mọi nơi */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-zalo]');
+    if (a) track('zalo_join_click', { source_door: document.body.dataset.landingVariant || '', cohort_id: COHORT });
+  });
+})();
+
 </script>
+<script>
+/* ===== /chan-doan/ — quiz 6 câu + kết quả cá nhân hóa ===== */
+(function () {
+  var Q = [
+    { cat: 'giao_viec', tag: 'Giao việc & Quy trình',
+      title: 'Khi giao một việc quan trọng, bạn có thường phải nhắc lại hoặc sửa lại từ đầu?',
+      opts: [{ label: 'Hiếm khi, đội tự hoàn thành đúng chuẩn', v: 1 },
+             { label: 'Thỉnh thoảng, với vài đầu việc mới', v: 2 },
+             { label: 'Rất thường xuyên, không nhắc là chậm hoặc lệch hướng', v: 3 }] },
+    { cat: 'nhan_su', tag: 'Nhân sự chủ chốt',
+      title: 'Nếu 1 nhân sự chủ chốt nghỉ việc đột ngột, công việc ở bộ phận đó sẽ ra sao?',
+      opts: [{ label: 'Vẫn chạy ổn vì đã có quy trình & người kế cận', v: 1 },
+             { label: 'Chậm lại vài tuần nhưng vẫn kiểm soát được', v: 2 },
+             { label: 'Gần như tê liệt, tôi phải trực tiếp nhảy vào làm thay', v: 3 }] },
+    { cat: 'tu_duy', tag: 'Tư duy & Năng lượng',
+      title: 'Trong 30 ngày qua, bạn dành bao nhiêu thời gian cho việc quan trọng thay vì chữa cháy?',
+      opts: [{ label: 'Hơn 50% thời gian', v: 1 },
+             { label: 'Khoảng 20%–40% thời gian', v: 2 },
+             { label: 'Dưới 20%, gần như cả ngày bị cuốn vào việc vặt', v: 3 }] },
+    { cat: 'giao_viec', tag: 'Giao việc & Quy trình',
+      title: 'Các công việc lặp lại hằng tuần đã có checklist/SOP viết rõ để người mới làm ngay chưa?',
+      opts: [{ label: 'Có đầy đủ, cập nhật định kỳ', v: 1 },
+             { label: 'Có rải rác nhưng chưa đồng bộ', v: 2 },
+             { label: 'Chủ yếu nằm trong đầu tôi và vài người cũ', v: 3 }] },
+    { cat: 'nhan_su', tag: 'Nhân sự chủ chốt',
+      title: 'Mức độ chủ động báo cáo tiến độ và đề xuất giải pháp của nhân viên hiện tại?',
+      opts: [{ label: 'Chủ động gửi số liệu kèm phương án xử lý', v: 1 },
+             { label: 'Chỉ báo khi gặp lỗi hoặc hỏi lại cách làm', v: 2 },
+             { label: 'Đợi tôi hỏi mới báo, ít khi tự nhận trách nhiệm', v: 3 }] },
+    { cat: 'tu_duy', tag: 'Tư duy & Năng lượng',
+      title: 'Khi nghĩ đến việc mở rộng quy mô gấp đôi, cảm giác đầu tiên của bạn là gì?',
+      opts: [{ label: 'Hào hứng và rõ lộ trình nhân bản', v: 1 },
+             { label: 'Muốn làm nhưng hơi lo chất lượng đội ngũ', v: 2 },
+             { label: 'Quá tải và sợ mình không kham nổi thêm việc', v: 3 }] }
+  ];
+
+  var KET_QUA = {
+    giao_viec: {
+      title: 'Nút thắt chính: Hệ thống giao việc & SOP',
+      viec: ['Chốt 1 chuẩn "Xong" cho việc quan trọng',
+             'Áp dụng Phiếu giao việc 6 dòng',
+             'Chuyển việc lặp lại thành checklist 1 trang'],
+      pain: 'giao_viec'
+    },
+    nhan_su: {
+      title: 'Nút thắt chính: Rò rỉ & phụ thuộc nhân sự chủ chốt',
+      viec: ['Gọi tên 3–5 vị trí nòng cốt',
+             'Họp 1-1 mỗi 2 tuần (15 phút, 3 câu)',
+             'Tính chi phí ẩn khi mất 1 người chủ chốt'],
+      pain: 'nhan_su'
+    },
+    tu_duy: {
+      title: 'Nút thắt chính: Tư duy & năng lượng người làm chủ',
+      viec: ['Tách việc chiến lược vs. việc chữa cháy',
+             'Áp dụng quy tắc "Dừng 24 giờ" cho quyết định lớn',
+             'Nhận diện mô thức ôm việc lặp lại'],
+      pain: 'tu_duy'
+    }
+  };
+
+  var cur = 0, tra = new Array(Q.length).fill(null), daBatDau = false, daXong = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function ve() {
+    var q = Q[cur];
+    $('q-counter').textContent = 'Câu ' + (cur + 1) + ' / ' + Q.length;
+    var pct = Math.round(((cur + 1) / Q.length) * 100);
+    $('q-pct').textContent = pct + '%';
+    $('q-progress').style.width = pct + '%';
+    $('q-tag').textContent = q.tag;
+    $('q-title').textContent = q.title;
+    var hop = $('q-options');
+    hop.innerHTML = '';
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt-btn' + (tra[cur] === i ? ' selected' : '');
+      b.innerHTML = '<span>' + o.label + '</span>';
+      b.addEventListener('click', function () {
+        if (!tra.length) return;
+        if (!daBatDau) {
+          daBatDau = true;
+          window.mtTrack('chan_doan_start', { landing_variant: document.body.dataset.landingVariant });
+        }
+        tra[cur] = i;
+        tinh();
+        ve();
+      });
+      hop.appendChild(b);
+    });
+    $('prev-q-btn').disabled = cur === 0;
+    $('next-q-btn').textContent = cur === Q.length - 1 ? 'Xem kết quả →' : 'Câu tiếp →';
+    $('q-area').hidden = false;
+  }
+
+  function tinh() {
+    var tong = { giao_viec: 0, nhan_su: 0, tu_duy: 0 }, dem = { giao_viec: 0, nhan_su: 0, tu_duy: 0 };
+    Q.forEach(function (q, i) {
+      if (tra[i] !== null) { tong[q.cat] += q.opts[tra[i]].v; dem[q.cat] += 3; }
+    });
+    var pct = {
+      giao_viec: dem.giao_viec ? Math.round(tong.giao_viec / dem.giao_viec * 100) : 0,
+      nhan_su: dem.nhan_su ? Math.round(tong.nhan_su / dem.nhan_su * 100) : 0,
+      tu_duy: dem.tu_duy ? Math.round(tong.tu_duy / dem.tu_duy * 100) : 0
+    };
+    Object.keys(pct).forEach(function (k) {
+      var id = k.replace('_', '-');
+      var s = $('score-' + id), b = $('bar-' + id);
+      if (s) s.textContent = pct[k] + '%';
+      if (b) b.style.width = pct[k] + '%';
+    });
+    var soTraLoi = tra.filter(function (x) { return x !== null; }).length;
+    if (!soTraLoi) return;
+    var top = Object.keys(pct).sort(function (a, b) { return pct[b] - pct[a]; })[0];
+    var kq = KET_QUA[top];
+
+    var tieuDe = $('result-title'), moTa = $('result-text'), ds = $('result-viec'), link = $('result-gift-link');
+    if (tieuDe) tieuDe.textContent = kq.title;
+    if (moTa) moTa.textContent = 'Ba việc nên làm trong 7 ngày tới, tính theo đúng nút thắt này:';
+    if (ds) ds.innerHTML = kq.viec.map(function (v) { return '<li>' + v + '</li>'; }).join('');
+    if (link) link.href = '/qua-tang/?pain=' + kq.pain;
+
+    var form = $('quiz-form');
+    if (form) form.dataset.pain = kq.pain;
+    var nhan = $('ten-nut-that');
+    if (nhan) nhan.textContent = kq.title.replace('Nút thắt chính: ', '');
+    var moTaForm = $('pain-note');
+    if (moTaForm) moTaForm.textContent = kq.title;
+
+    if (soTraLoi === Q.length && !daXong) {
+      daXong = true;
+      window.mtTrack('chan_doan_complete', { pain_point: kq.pain, landing_variant: document.body.dataset.landingVariant });
+    }
+  }
+
+  var nutTiep = $('next-q-btn');
+  if (nutTiep) {
+    nutTiep.addEventListener('click', function () {
+      if (cur < Q.length - 1) { cur++; ve(); }
+      else {
+        tinh();
+        var kq = $('result-block');
+        if (kq) kq.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+  var nutTruoc = $('prev-q-btn');
+  if (nutTruoc) nutTruoc.addEventListener('click', function () { if (cur > 0) { cur--; ve(); } });
+  var nutLai = $('reset-q-btn');
+  if (nutLai) nutLai.addEventListener('click', function () {
+    tra.fill(null); cur = 0;
+    if ($('result-title')) $('result-title').textContent = 'Chọn đáp án để xem điểm nghẽn chính';
+    if ($('result-viec')) $('result-viec').innerHTML = '';
+    tinh(); ve();
+  });
+  var nutBatDau = $('start-quiz-btn');
+  if (nutBatDau) nutBatDau.addEventListener('click', function () {
+    $('quiz-section').scrollIntoView({ behavior: 'smooth' });
+    window.mtTrack('chan_doan_start', { landing_variant: document.body.dataset.landingVariant });
+  });
+
+  if ($('q-title')) ve();
+})();
+
+</script>
+<script>window.mtNapForm('quiz-form');</script>
 </body>
 </html>
