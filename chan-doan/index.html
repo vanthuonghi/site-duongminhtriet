@@ -912,21 +912,21 @@
       viec: ['Chốt 1 chuẩn "Xong" cho việc quan trọng',
              'Áp dụng Phiếu giao việc 6 dòng',
              'Chuyển việc lặp lại thành checklist 1 trang'],
-      pain: 'giao_viec'
+      pain: 'giao_viec', gift: 'om_viec'
     },
     nhan_su: {
       title: 'Nút thắt chính: Rò rỉ & phụ thuộc nhân sự chủ chốt',
       viec: ['Gọi tên 3–5 vị trí nòng cốt',
              'Họp 1-1 mỗi 2 tuần (15 phút, 3 câu)',
              'Tính chi phí ẩn khi mất 1 người chủ chốt'],
-      pain: 'nhan_su'
+      pain: 'nhan_su', gift: 'nhan_su'
     },
     tu_duy: {
       title: 'Nút thắt chính: Tư duy & năng lượng người làm chủ',
       viec: ['Tách việc chiến lược vs. việc chữa cháy',
              'Áp dụng quy tắc "Dừng 24 giờ" cho quyết định lớn',
              'Nhận diện mô thức ôm việc lặp lại'],
-      pain: 'tu_duy'
+      pain: 'tu_duy', gift: 'mo_thuc'
     }
   };
 
@@ -990,10 +990,10 @@
     if (tieuDe) tieuDe.textContent = kq.title;
     if (moTa) moTa.textContent = 'Ba việc nên làm trong 7 ngày tới, tính theo đúng nút thắt này:';
     if (ds) ds.innerHTML = kq.viec.map(function (v) { return '<li>' + v + '</li>'; }).join('');
-    if (link) link.href = '/qua-tang/?pain=' + kq.pain;
+    if (link) link.href = '/qua-tang/?pain=' + kq.gift;
 
     var form = $('quiz-form');
-    if (form) form.dataset.pain = kq.pain;
+    if (form) form.dataset.pain = kq.gift;
     var nhan = $('ten-nut-that');
     if (nhan) nhan.textContent = kq.title.replace('Nút thắt chính: ', '');
     var moTaForm = $('pain-note');
